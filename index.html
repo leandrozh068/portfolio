@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Leandro Zheng | Sports marketing and design</title>
+<meta name="description" content="Marketing and design for sports teams, leagues and fans.">
+<meta name="claude:search" content="A sports marketing and design portfolio. Switch between home and away kits, tilt and flip a credential card, and drag around a locker of creative work. Broadcast and scoreboard styling.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="wipe" aria-hidden="true"></div>
+<nav>
+  <a class="logo" href="#top">LZ</a>
+  <div class="links"><a href="#work">Work</a><a href="#locker">Locker</a><a href="#writing">Writing</a><a href="#about">About</a></div>
+  <div class="kit" role="group" aria-label="Choose kit"><button data-kit="home" aria-pressed="true">Home · Marketing</button><button data-kit="away" aria-pressed="false">Away · Design</button></div>
+</nav>
+
+<header id="top" class="wrap hero">
+  <div>
+    <p class="hand" data-home="hey, I'm Leandro. today I'm in marketing mode" data-away="same Leandro, design mode on"></p>
+    <h1 data-home="Making fans feel <em>part of it.</em>" data-away="Designing how fans <em>show up.</em>"></h1>
+    <p class="lead" data-home="Social, content and campaigns for sports teams, leagues and the people who love them." data-away="Web, product and visual design for sports teams, leagues and the people who love them."></p>
+    <a class="btn solid" href="#work">See my plays ↓</a> <a class="btn" href="#about">Meet me</a>
+  </div>
+  <div class="lanyard">
+    <button id="pass" aria-label="Flip my credential card" aria-pressed="false">
+      <span class="face front"><span class="strip">ALL ACCESS</span><span class="photo">your photo</span><span class="name">Leandro<br>Zheng</span><span class="role" data-home="MARKETING" data-away="DESIGN"></span><span class="hand">tap to flip</span></span>
+      <span class="face back"><span class="strip">PLAYER CARD</span><span class="row"><b>School</b>UC San Diego</span><span class="row"><b>Major</b>Cognitive Science (Design)</span><span class="row"><b>Minors</b>Marketing, Business Economics</span><span class="row"><b>Played for</b>NFL, USL, Tritons Athletics</span><span class="bars"></span></span>
+    </button>
+  </div>
+</header>
+
+<div class="ticker" aria-hidden="true"><div>NFL ★ UNITED SOCCER LEAGUE ★ UC SAN DIEGO TRITONS ★ ADWAVE ★ UC SAN DIEGO UNIVERSITY CENTERS ★ NFL ★ UNITED SOCCER LEAGUE ★ UC SAN DIEGO TRITONS ★ ADWAVE ★ UC SAN DIEGO UNIVERSITY CENTERS ★ </div></div>
+
+<section class="wrap">
+  <div class="board">
+    <p><b data-n="150">150</b><i>K+</i><span>views across 6 featured Tritons posts</span></p>
+    <p><b data-n="350">350</b><i>K+</i><span>web views on NFL Flag Championships banners</span></p>
+    <p><b data-n="23">23</b><span>Division I programs covered</span></p>
+  </div>
+</section>
+
+<section class="wrap" id="work">
+  <h2>Featured plays</h2>
+  <div class="cards">
+    <article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3></article>
+    <article data-type="away"><div class="scene count"><span>NFL FLAG</span><b id="clock">02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3></article>
+    <article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3></article>
+    <article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3></article>
+  </div>
+</section>
+
+<section id="locker">
+  <div class="wrap"><h2>The Locker</h2><p class="hand">drag it around. everything creative I've made in sports.</p>
+  <div class="filters"><button aria-pressed="true">All</button><button aria-pressed="false">Graphics</button><button aria-pressed="false">Articles</button><button aria-pressed="false">Figma</button><button aria-pressed="false">Posts</button><button aria-pressed="false">Editing</button></div></div>
+  <div class="pit" id="pit" tabindex="0" aria-label="Draggable wall of work. Use arrow keys to scroll."><div class="canvas" id="canvas"></div></div>
+</section>
+
+<section class="wrap" id="writing">
+  <h2>Off the field, on the page</h2>
+  <p class="lead">Creative writing about sports.</p>
+  <a class="btn solid" href="https://substack.com/@leandrozheng" target="_blank" rel="noopener">Read my Substack ↗</a>
+</section>
+
+<section class="wrap" id="about">
+  <h2>Where I've been</h2>
+  <div class="season" id="season"></div>
+  <div class="stub" id="stub" aria-live="polite"></div>
+  <h2 class="gap">Certifications</h2>
+  <div class="certs">
+    <div><small>Front Office Sports</small><b>Sports Marketing Essentials</b></div>
+    <div><small>Front Office Sports</small><b>Athlete Marketing Essentials: NIL</b></div>
+    <div><small>Google</small><b>Driving Advertising Revenue with Ad Manager</b></div>
+    <div><small>Google</small><b>Growing Your Monetization with Ad Manager</b></div>
+  </div>
+</section>
+
+<footer class="wrap"><h2>Got a roster spot?</h2><a class="btn solid" href="mailto:leandrozh068@gmail.com">leandrozh068@gmail.com</a> <a class="btn" href="https://linkedin.com/in/leandro-zheng" target="_blank" rel="noopener">LinkedIn ↗</a></footer>
+<script src="main.js"></script>
+</body>
+</html>
