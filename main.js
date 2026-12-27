@@ -89,11 +89,11 @@ if (!calm) setInterval(() => {
 
 // Light and dark mode
 const root = document.documentElement, themeBtn = $('#theme');
-const label = () => themeBtn.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} mode`);
+const label = () => themeBtn.setAttribute('aria-label', `Switch to ${root.dataset.mode === 'dark' ? 'light' : 'dark'} mode`);
 themeBtn.onclick = () => {
-  const dark = root.dataset.theme !== 'dark';
-  if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
-  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  const dark = root.dataset.mode !== 'dark';
+  if (dark) root.dataset.mode = 'dark'; else delete root.dataset.mode;
+  try { localStorage.setItem('lz-mode', dark ? 'dark' : 'light'); } catch {}
   label();
 };
 label();
