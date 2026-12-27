@@ -203,3 +203,10 @@ nav.side{width:auto;left:50%}.side .links a{width:58px}}
 filter:drop-shadow(3px 0 0 #f8f1e1) drop-shadow(-3px 0 0 #f8f1e1) drop-shadow(0 -3px 0 #f8f1e1) drop-shadow(0 8px 18px #0005)}
 .banner .me img{object-fit:contain;object-position:bottom}
 .photo img{object-position:50% 18%}
+
+/* graph paper: scrolls with the page, sits behind all content */
+body{position:relative;min-height:100vh;--grid:#4f7a5724;--grid-bold:#7558c92e}
+body:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+background-image:linear-gradient(var(--grid-bold) 1px,transparent 1px),linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+background-size:140px 140px,140px 140px,28px 28px,28px 28px}
+[data-theme=dark] body{--grid:#f8f1e10d;--grid-bold:#f8f1e11a}
