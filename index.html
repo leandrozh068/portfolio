@@ -9,7 +9,6 @@
 <script>try{if(localStorage.getItem('theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
 </head>
 <body>
-<canvas id="crowd" aria-hidden="true"></canvas><div id="veil"></div>
 <div class="dock"><nav class="side glass" aria-label="Main"><div class="links"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h18v12H3zM9 8V5h6v3M3 13h18"/></svg><span>Work</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><span>About</span></a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Play</span></a></div></nav>
 <button id="theme" class="glass" type="button" aria-label="Switch to dark mode">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
@@ -24,9 +23,12 @@
         <div class="swirl" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
         <figure class="me"><img src="assets/me.webp" alt="Photo of Leandro" onerror="this.parentNode.remove()"></figure>
       </div>
+      <div class="pile"><button type="button" class="stk round lav" style="--i:0" aria-label="NFL sticker, drag or use arrow keys"><span>NFL</span><img src="assets/stickers/nfl.png" alt="" draggable="false" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></button><button type="button" class="stk badge sage" style="--i:1" aria-label="USL sticker, drag or use arrow keys"><span>USL</span><img src="assets/stickers/usl.png" alt="" draggable="false" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></button><button type="button" class="stk pill ink" style="--i:2" aria-label="UC San Diego Athletics sticker, drag or use arrow keys"><span>UC San Diego<br>Athletics</span><img src="assets/stickers/athletics.png" alt="" draggable="false" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></button><button type="button" class="stk tile cream" style="--i:3" aria-label="University Centers sticker, drag or use arrow keys"><span>University<br>Centers</span><img src="assets/stickers/centers.png" alt="" draggable="false" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></button><button type="button" class="stk round sage" style="--i:4" aria-label="Adwave sticker, drag or use arrow keys"><span>Adwave</span><img src="assets/stickers/adwave.png" alt="" draggable="false" onload="this.parentNode.classList.add('art')" onerror="this.remove()"></button></div>
+      <p class="hint"><span>drag a sticker onto me</span><button type="button" id="restack">restack</button></p>
       <h1 class="intro">I'm <em>Leandro</em>, a <mark class="mk">marketer</mark> and <mark class="ds">designer</mark> building the fan experience in sports.</h1>
       <p class="prev">Previously at the <b>NFL</b> and <b>United Soccer League</b>. Now with <b>UC San Diego Athletics</b>.</p>
       <p><a class="btn solid" href="#picks" id="more">Watch the highlights ↓</a></p>
+      <p class="doodle-hint">psst, click and drag on the paper to doodle ✎</p>
     </header>
     <div class="cards top" id="picks"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3><p class="tags"><b class="tag mk">Marketing</b></p></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3><p class="tags"><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3><p class="tags"><b class="tag ds">Design</b></p></article></div>
   </div>
@@ -63,6 +65,8 @@
 
 </section>
 </main>
+<canvas id="ink" aria-hidden="true"></canvas>
+<button type="button" id="erase" class="glass" hidden>Erase doodles</button>
 <footer class="wrap"><h2>Got a roster spot?</h2><a class="btn solid" href="mailto:leandrozh068@gmail.com">leandrozh068@gmail.com</a> <a class="btn" href="https://linkedin.com/in/leandro-zheng" target="_blank" rel="noopener">LinkedIn ↗</a></footer>
 <script src="main.js"></script>
 </body>
