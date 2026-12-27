@@ -2,7 +2,7 @@
 @font-face{font-family:Caveat;font-weight:600;src:url(fonts/caveat-latin-600.woff2)}
 @font-face{font-family:InstSans;src:url(fonts/instrument-sans-latin-400.woff2)}
 @font-face{font-family:InstSerif;src:url(fonts/instrument-serif-latin-400.woff2)}
-:root{--bg:#f7f8f3;--ink:#1f2420;--pop:#4f7a57;--on:#fff;--card:#fff;--sage:#d5e5cf;--lav:#e3dbf7;--sage-d:#4f7a57;--lav-d:#7558c9;--glass:#ffffff99;--edge:#fff}
+:root{--bg:#f8f1e1;--ink:#1f2420;--pop:#4f7a57;--on:#fff;--card:#fffaf0;--sage:#d5e5cf;--lav:#e3dbf7;--sage-d:#4f7a57;--lav-d:#7558c9;--cream:#f8f1e1;--glass:#fffaf0a8;--edge:#fffaf0}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 InstSans,sans-serif;overflow-x:hidden;transition:background-color .4s,color .4s}
@@ -94,8 +94,8 @@ mark{color:inherit;padding:0 .12em;border-radius:6px}mark.mk,.tag.mk{background:
 .writing{display:block;border-radius:24px;padding:28px;text-decoration:none}.writing span{display:block}.writing b{font:34px InstSerif,serif}
 .lanyard:before{background:var(--lav-d)}
 .face{color:#1f2420}.strip{background:#2c322d}.face .hand{color:var(--lav-d)}
-.certs div{background:linear-gradient(160deg,var(--sage) 0 30%,#fff 30%);color:var(--ink);box-shadow:0 10px 30px #2a2a4a1f}
-.certs div:nth-child(even){background:linear-gradient(160deg,var(--lav) 0 30%,#fff 30%)}
+.certs div{background:linear-gradient(160deg,var(--sage) 0 30%,var(--card) 30%);color:var(--ink);box-shadow:0 10px 30px #2a2a4a1f}
+.certs div:nth-child(even){background:linear-gradient(160deg,var(--lav) 0 30%,var(--card) 30%)}
 .pit{background:#2c322d0f}
 footer h2{font-size:clamp(44px,6vw,72px)}
 @media(max-width:800px){.cards,.bio{grid-template-columns:1fr}
@@ -143,3 +143,25 @@ nav.side{position:fixed;left:14px;top:50%;translate:0 -50%;flex-direction:column
 .side .links{flex-direction:row}.side .links a{width:62px;padding:6px 0}
 #home .wrap{padding:16px 14px 56px}.banner{height:300px;border-radius:110px 110px 12px 12px}.me{width:170px}
 footer.wrap{padding-bottom:110px}}
+
+/* cream accent, roomier layout, smaller side nav */
+.me,.certs div{border-color:var(--card)}
+.wrap,#home .wrap{max-width:1020px}
+.banner{height:clamp(270px,27vw,340px);border-radius:180px 180px 12px 12px}
+.hero h1.intro{font-size:clamp(34px,3.9vw,50px)}
+#home .wrap{padding-top:64px}
+nav.side{width:56px;padding:6px;border-radius:20px;left:18px}
+.side .links{gap:4px}.side .links a{width:44px;padding:7px 0;font-size:10px;border-radius:14px;transition:background-color .25s,translate .25s}
+.side svg{width:18px;height:18px;transform-origin:50% 60%}
+.side .links a:hover:not([aria-current]){background:var(--sage)}
+.side .links a:nth-child(even):hover:not([aria-current]){background:var(--lav)}
+.side .links a:hover{translate:4px 0}
+.side a:is(:hover,:focus-visible)[href="#home"] svg{animation:hop .6s ease}
+.side a:is(:hover,:focus-visible)[href="#work"] svg{animation:swingbag .7s ease}
+.side a:is(:hover,:focus-visible)[href="#about"] svg{animation:nod .7s ease}
+.side a:is(:hover,:focus-visible)[href="#play"] svg{animation:spin .7s ease}
+@keyframes hop{40%{translate:0 -5px;scale:1.12}70%{translate:0 1px;scale:1.1 .9}}
+@keyframes swingbag{25%{rotate:-16deg}55%{rotate:12deg}80%{rotate:-5deg}}
+@keyframes nod{30%{translate:0 3px;scale:1.1 .92}60%{translate:0 -3px}}
+@media(max-width:800px){.banner{height:280px;border-radius:100px 100px 12px 12px}#home .wrap{padding-top:16px}
+nav.side{width:auto;left:50%}.side .links a{width:58px}.side .links a:hover{translate:0 -3px}}
