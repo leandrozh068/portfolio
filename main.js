@@ -112,7 +112,7 @@ $$('.stk').forEach(el => {
     const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
     if (d) { e.preventDefault(); el.style.zIndex = ++top_; put(x + d[0], y + d[1]); }
   };
-  el.reset = () => put(0, 0);
+  el.reset = () => { put(0, 0); el.style.zIndex = ''; el.blur(); };
 });
 $('#restack').onclick = () => $$('.stk').forEach(el => el.reset());
 
@@ -126,7 +126,7 @@ const draw = () => {
   strokes.forEach(s => { pen.strokeStyle = s.c; pen.beginPath(); s.p.forEach(([a, b], i) => i ? pen.lineTo(a, b) : pen.moveTo(a, b)); pen.stroke(); });
 };
 new ResizeObserver(draw).observe(ink);
-const blank = 'html, body, main, section, header, footer, .wrap, .cards, .bio, .hint, .doodle-hint';
+const blank = 'html, body, main, section, header, .wrap, .cards, .bio, .hint, .doodle-hint';
 addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch' || e.button || !e.target.matches(blank)) return;
   e.preventDefault();

@@ -265,3 +265,28 @@ body:after{z-index:-2}
 .stk img{width:var(--w);rotate:0deg}
 @media(max-width:800px){.pile{position:relative;right:auto;top:auto;width:100px;height:90px;margin:12px auto 0;display:block}
 .pile .stk{width:100px;height:90px}.stk img{width:calc(var(--w)*.7)}}
+
+/* say hi */
+.banner .me{cursor:pointer;outline:none}
+.hi{position:absolute;left:calc(50% + 62px);top:34px;background:#fffaf0;color:#2f5236;border-radius:18px 18px 18px 4px;padding:6px 16px;font:600 26px Caveat,cursive;box-shadow:0 8px 20px #0004;opacity:0;scale:.6;transform-origin:bottom left;transition:opacity .2s,scale .25s;pointer-events:none}
+.me:hover~.hi,.me:focus~.hi{opacity:1;scale:1}
+[data-mode=dark] .hi{color:#4d349b}
+
+/* footer: the paper ends in rounded corners over a playbook field */
+footer.foot{--turf:#4f7a57;position:relative;background:var(--turf);min-height:480px;margin-top:100px;display:grid;place-items:center;padding:72px 20px;width:100%;max-width:none}
+[data-mode=dark] footer.foot{--turf:#3c3266}
+footer.foot:before,footer.foot:after{content:"";position:absolute;bottom:100%;width:56px;height:56px}
+footer.foot:before{left:0;background:radial-gradient(circle at 100% 0,transparent 55.5px,var(--turf) 56px)}
+footer.foot:after{right:0;background:radial-gradient(circle at 0 0,transparent 55.5px,var(--turf) 56px)}
+.field{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:#f8f1e1;stroke-linecap:round;stroke-linejoin:round}
+.yards{stroke-width:2;opacity:.16}.chalk{stroke-width:4;opacity:.45}
+.route{stroke-dasharray:12 14;animation:march 1.4s linear infinite}@keyframes march{to{stroke-dashoffset:-26}}
+.contact{position:relative;width:min(580px,100%);background:#14201680;border:1px solid #f8f1e133;border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:22px 24px;color:#f8f1e1;box-shadow:0 20px 50px #0004}
+[data-mode=dark] .contact{background:#140f2999}
+.ask{font:600 28px Caveat,cursive;color:#d5e5cf;margin-bottom:8px}[data-mode=dark] .ask{color:#e3dbf7}
+.contact dl div{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:7px 0}
+.contact dt{opacity:.75;font-size:14px}.contact dd a{font-weight:600;text-underline-offset:4px;text-decoration-color:#f8f1e166;overflow-wrap:anywhere}
+.contact dd a:hover{color:#d5e5cf;text-decoration-color:currentColor}[data-mode=dark] .contact dd a:hover{color:#c9bbf2}
+.made{border-top:1px solid #f8f1e133;margin-top:12px;padding-top:16px;text-align:center;font-size:13px;opacity:.8}
+.contact :focus-visible{outline-color:#f8f1e1}
+@media(max-width:800px){footer.foot{padding-bottom:130px}.hi{left:auto;right:12px;top:24px}}
