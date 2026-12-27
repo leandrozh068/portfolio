@@ -79,16 +79,7 @@ h2{font-size:clamp(52px,7vw,92px)}
 #crowd{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:-2;filter:blur(10px);opacity:.45;pointer-events:none}
 #veil{position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg) 70%,transparent) 40%,color-mix(in srgb,var(--bg) 55%,transparent))}
 
-/* hero: jumbotron over the crowd */
-.screen{position:relative;height:clamp(360px,40vw,470px);border-radius:180px 180px 24px 24px;overflow:hidden;border:1px solid var(--edge);box-shadow:0 30px 80px #2a2a4a2e;margin-top:-28px}
-#stands{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(1.5px)}
-.side{position:absolute;top:26%;font:600 clamp(24px,3.4vw,44px) Caveat,cursive}
-.side.left{left:9%;color:#36593e;rotate:-6deg}.side.right{right:11%;color:#5a3fae;rotate:6deg}
-.jumbo{position:absolute;left:50%;bottom:0;translate:-50%;width:min(340px,56%);height:calc(100% - 46px);display:flex;flex-direction:column;align-items:center}
-.jumbo:after{content:"";flex:1;width:54%;border-inline:12px solid #2c322d}
-.board{order:0;position:relative;width:100%;height:68%;border:10px solid #2c322d;border-radius:18px;overflow:hidden;background:linear-gradient(105deg,var(--sage) 50%,var(--lav) 50%);display:grid;place-items:center;box-shadow:0 20px 40px #0003}
-.board img,.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.jumbo figcaption{position:absolute;bottom:18%;display:flex;gap:8px;align-items:center;white-space:nowrap;background:#2c322d;color:#fff;border-radius:8px;padding:6px 16px;font:22px InstSerif,serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .photo{position:relative;overflow:hidden}
 
 h1.intro{font-size:clamp(38px,5.2vw,66px);line-height:1.15;text-align:center;max-width:17em;margin:40px auto 14px}
@@ -113,3 +104,23 @@ nav.glass{position:static;border-radius:24px;justify-content:center}.links{justi
 .jumbo figcaption{font-size:18px;bottom:22%}}
 html{overflow-x:clip}
 h1,h2,h3{font-family:InstSerif,serif;font-weight:400;line-height:1.05;letter-spacing:-.005em}h1.intro{line-height:1.12}
+
+/* flowing two-colour hero */
+.flow{position:relative;isolation:isolate;overflow:hidden;margin-top:-79px;min-height:calc(100vh - 36px);border-radius:40px;background:#8a9a9e;color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:110px 24px 90px;box-shadow:0 30px 80px #2a2a4a2e}
+.blob{position:absolute;z-index:-1;width:80%;aspect-ratio:1;border-radius:50%;filter:blur(60px);animation:drift 13s ease-in-out infinite alternate}
+.b1{background:#739a69;left:-20%;top:-35%;--x:55%;--y:35%}
+.b2{background:#8e78d0;right:-20%;top:-20%;--x:-50%;--y:40%;animation-duration:16s}
+.b3{background:#9a85d8;left:-25%;bottom:-55%;--x:60%;--y:-30%;animation-duration:19s}
+.b4{background:#86ab7b;right:-15%;bottom:-50%;width:65%;--x:-70%;--y:-35%;animation-duration:11s}
+@keyframes drift{50%{scale:1.25}to{translate:var(--x) var(--y)}}
+#stands{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:bottom;opacity:.16;filter:blur(3px)}
+.flow h1.intro{margin:0 auto 28px;max-width:15em;font-size:clamp(42px,6.2vw,80px);line-height:1.08;letter-spacing:-.02em;text-shadow:0 2px 24px #0002}
+.flow h1.intro em{font-size:1.1em;color:#fff}
+.me{position:relative;display:inline-grid;place-items:center;width:1.25em;height:1.25em;vertical-align:middle;margin:-.15em .05em 0;border-radius:50%;overflow:hidden;border:3px solid #fff;background:#ffffff40;rotate:-6deg;box-shadow:0 8px 24px #0003;animation:bob 5s ease-in-out infinite alternate}
+.me span{font:600 .2em/1.1 InstSans,sans-serif}.me img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@keyframes bob{to{rotate:6deg;translate:0 -5px}}
+.flow .prev{opacity:1;font-size:18px;text-shadow:0 1px 10px #0004;margin-bottom:28px}
+.btn.pill{background:#ffffff33;border:1px solid #ffffffa0;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);margin:0}
+.cards.top{margin-top:72px;scroll-margin-top:90px}
+#home .wrap{padding-top:28px;max-width:1280px}
+@media(max-width:800px){.flow{margin-top:0;border-radius:28px;min-height:560px;padding:56px 18px}#home .wrap{padding:14px 12px 56px}}

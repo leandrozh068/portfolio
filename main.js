@@ -83,18 +83,19 @@ function paint(canvas, hero) {
   let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
   const g = x.createLinearGradient(0, 0, w, hero ? 0 : h);
   g.addColorStop(0, hero ? '#cfe0c8' : '#e4eedf'); g.addColorStop(1, hero ? '#dcd3f4' : '#ece7f9');
-  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  x.fillStyle = g; if (!hero) x.fillRect(0, 0, w, h);
   const skin = ['#f1c7a3', '#c98d62', '#8d5a3b', '#5a3825', '#e8ad85'];
-  for (let y = hero ? 210 : 160, row = 0; y < h + 40; y += hero ? 32 : 46, row++) {
+  for (let y = hero ? 390 : 160, row = 0; y < h + 40; y += hero ? 32 : 46, row++) {
     const size = (hero ? 9 : 14) + row * (hero ? 1.4 : .8);
     for (let px = r() * size; px < w; px += size * 2.1) {
       const py = y + r() * size, green = px / w + (r() - .5) * .25 < .5;
-      const c = r() < .2 ? '#ffffff' : green ? ['#8fae84', '#6f9366', '#b4ccaa'][r() * 3 | 0] : ['#a795da', '#8a75c6', '#c6baec'][r() * 3 | 0];
+      const c = hero || r() < .2 ? '#ffffff' : green ? ['#8fae84', '#6f9366', '#b4ccaa'][r() * 3 | 0] : ['#a795da', '#8a75c6', '#c6baec'][r() * 3 | 0];
       x.strokeStyle = x.fillStyle = c; x.lineWidth = size * .42; x.lineCap = 'round';
       if (r() < .22) { x.beginPath(); x.moveTo(px - size * .7, py + size); x.lineTo(px - size * 1.2, py - size * 1.3); x.moveTo(px + size * .7, py + size); x.lineTo(px + size * 1.2, py - size * 1.3); x.stroke(); }
       x.beginPath(); x.ellipse(px, py + size * 1.6, size, size * 1.4, 0, 0, 7); x.fill();
-      x.fillStyle = skin[r() * 5 | 0]; x.beginPath(); x.arc(px, py, size * .62, 0, 7); x.fill();
+      x.fillStyle = hero ? '#ffffff' : skin[r() * 5 | 0]; x.beginPath(); x.arc(px, py, size * .62, 0, 7); x.fill();
     }
   }
 }
 paint($('#crowd'), false); paint($('#stands'), true);
+$('#more').onclick = e => { e.preventDefault(); $('#picks').scrollIntoView(); };
