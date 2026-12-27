@@ -97,5 +97,14 @@ function paint(canvas, hero) {
     }
   }
 }
-paint($('#crowd'), false); paint($('#stands'), true);
+paint($('#crowd'), false);
 $('#more').onclick = e => { e.preventDefault(); $('#picks').scrollIntoView(); };
+
+// Rotate the hero photos
+const slides = $$('.slides img');
+let slide = 0;
+if (!calm) setInterval(() => {
+  slides[slide].classList.remove('on');
+  slide = (slide + 1) % slides.length;
+  slides[slide].classList.add('on');
+}, 3500);
