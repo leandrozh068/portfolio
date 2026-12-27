@@ -1,49 +1,42 @@
 <!DOCTYPE html>
-<html data-look="sunday" lang="en">
+<html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leandro Zheng | Sports marketing and design</title>
 <meta name="description" content="Marketing and design for sports teams, leagues and fans.">
-<meta name="claude:search" content="A sports marketing and design portfolio. Switch between home and away kits, tilt and flip a credential card, and drag around a locker of creative work. Broadcast and scoreboard styling.">
+<meta name="claude:search" content="A sports marketing and design portfolio. Tilt and flip a credential card, and drag around a locker of creative work. Broadcast styling.">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <canvas id="crowd" aria-hidden="true"></canvas><div id="veil"></div>
-<div id="wipe" aria-hidden="true"></div>
-<div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="glass">
-  <a class="logo" href="#home"><span class="dot"></span>LZ TV</a>
-  <div class="links"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#play">Play</a><a href="#writing">Writing</a></div>
-  <div class="kit" role="group" aria-label="Choose kit"><button data-kit="home" aria-pressed="true">Marketing</button><button data-kit="away" aria-pressed="false">Design</button></div>
+  <a class="logo" href="#home"><span class="dot"></span>Leandro Zheng</a>
+  <div class="links"><a href="#home">Home</a><a href="#work">Work</a><a href="#about">About</a><a href="#play">Play</a></div>
 </nav>
 <main>
 <section class="page" id="home" aria-label="Home">
   <div class="wrap">
-    <div class="hero-wrap">
-    <div class="sticker" style="--r:-8deg;left:-18px;top:36px">coconut matcha<br>powered 🥥</div>
-    <div class="sticker round" style="--r:10deg;right:-14px;top:10px">#1<br>fan</div>
-    <div class="sticker ticket" style="--r:6deg;right:24px;bottom:-24px">ADMIT ONE 🎟<br>sec. LZ · row 26</div>
     <div class="screen">
-      <canvas id="stands" aria-hidden="true"></canvas><div class="half"></div>
-      <span class="bug glass"><span class="dot"></span>LIVE</span>
-      <div class="third glass"><b>LEANDRO ZHENG</b><span data-home="Sports marketing · UC San Diego" data-away="Sports design · UC San Diego"></span></div>
+      <canvas id="stands" aria-hidden="true"></canvas>
+      <span class="side left" aria-hidden="true">marketing</span><span class="side right" aria-hidden="true">design</span>
+      <figure class="jumbo">
+        <div class="board"><span class="ph">your photo here</span><img src="assets/me.jpg" alt="Leandro Zheng" onerror="this.remove()"></div>
+        <figcaption><span class="dot"></span>Leandro Zheng</figcaption>
+      </figure>
     </div>
-    </div>
-    <h1 class="intro" data-home="I'm <em>Leandro</em>, a marketer making fans feel <span>part of the game</span>" data-away="I'm <em>Leandro</em>, a designer shaping how fans <span>show up</span>"></h1>
+    <h1 class="intro">I'm <em>Leandro</em>, a <mark class="mk">marketer</mark> and <mark class="ds">designer</mark> making fans feel part of the game.</h1>
     <p class="prev">Previously at the NFL and United Soccer League. Now with UC San Diego Athletics.</p>
     <p class="center"><a class="btn solid" href="#work">Watch the highlights →</a></p>
-    <p class="note">psst, switch kits up top ↑</p>
-    <div class="cards top"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3></article></div>
+    <div class="cards top"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3><p class="tags"><b class="tag mk">Marketing</b></p></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3><p class="tags"><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3><p class="tags"><b class="tag ds">Design</b></p></article></div>
   </div>
-  <div class="ticker glass" aria-hidden="true"><div>TOP PLAY ★ 350K+ WEB VIEWS ON FLAG CHAMPIONSHIPS BANNERS ★ 150K+ VIEWS ACROSS 6 TRITONS POSTS ★ 23 DIVISION I PROGRAMS ★ TOP PLAY ★ 350K+ WEB VIEWS ON FLAG CHAMPIONSHIPS BANNERS ★ 150K+ VIEWS ACROSS 6 TRITONS POSTS ★ 23 DIVISION I PROGRAMS ★ </div></div>
 </section>
-<section class="page wrap" id="work" aria-label="Work"><p class="hand">the game film</p><h2>Work</h2><div class="cards all"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3></article><article data-type="away"><div class="scene web" style="--c:#c8102e"><b>NFL.COM</b></div><small>Web and CMS · NFL</small><h3>Promo pages, kept in shape</h3></article><article data-type="away"><div class="scene web" style="--c:#00808f"><b>CAMPUS</b></div><small>Web redesign · UC San Diego University Centers</small><h3>Less digging, more finding</h3></article></div></section>
+<section class="page wrap" id="work" aria-label="Work"><p class="hand">the game film</p><h2>Work</h2><div class="cards all"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3><p class="tags"><b class="tag mk">Marketing</b></p></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3><p class="tags"><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3><p class="tags"><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene web" style="--c:#c8102e"><b>NFL.COM</b></div><small>Web and CMS · NFL</small><h3>Promo pages, kept in shape</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene web" style="--c:#00808f"><b>CAMPUS</b></div><small>Web redesign · UC San Diego University Centers</small><h3>Less digging, more finding</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article></div></section>
 <section class="page wrap" id="about" aria-label="About">
   <div class="bio"><div><p class="hand">player profile</p><h2>About</h2>
-  <p class="lead">I'm a multidisciplinary marketer studying Cognitive Science (Design and Interaction) at UC San Diego, with minors in Marketing and Business Economics.</p>
+  <p class="lead">I'm a marketer and designer studying Cognitive Science (Design and Interaction) at UC San Diego, with minors in Marketing and Business Economics.</p>
   <p class="lead">Off the clock I'm learning a new sport, rebuilding a College Football dynasty or drinking a coconut matcha.</p></div><div class="lanyard">
     <button id="pass" aria-label="Flip my credential card" aria-pressed="false">
-      <span class="face front"><span class="strip">ALL ACCESS</span><span class="photo">your photo</span><span class="name">Leandro<br>Zheng</span><span class="role" data-home="MARKETING" data-away="DESIGN"></span><span class="hand">tap to flip</span></span>
+      <span class="face front"><span class="strip">ALL ACCESS</span><span class="photo">your photo<img src="assets/me.jpg" alt="" onerror="this.remove()"></span><span class="name">Leandro<br>Zheng</span><span class="role">MARKETING + DESIGN</span><span class="hand">tap to flip</span></span>
       <span class="face back"><span class="strip">PLAYER CARD</span><span class="row"><b>School</b>UC San Diego</span><span class="row"><b>Major</b>Cognitive Science (Design)</span><span class="row"><b>Minors</b>Marketing, Business Economics</span><span class="row"><b>Played for</b>NFL, USL, Tritons Athletics</span><span class="bars"></span></span>
     </button>
   </div>
@@ -51,6 +44,7 @@
   <h2>Where I've been</h2>
   <div class="season" id="season"></div>
   <div class="stub" id="stub" aria-live="polite"></div>
+  <a class="writing glass gap" href="https://substack.com/@leandrozheng" target="_blank" rel="noopener"><span class="hand">I write about sports too</span><b>Read my piece on Substack ↗</b></a>
   <h2 class="gap">Certifications</h2>
   <div class="certs">
     <div><small>Front Office Sports</small><b>Sports Marketing Essentials</b></div>
@@ -67,12 +61,7 @@
 
 
 </section>
-<section class="page wrap" id="writing" aria-label="Writing"><p class="hand">post-game thoughts</p><h2>Writing</h2>
-  <p class="lead">Creative writing about sports.</p>
-  <div class="posts"><article class="glass"><small>Article 1</small><h3>Your Substack piece goes here</h3></article><article class="glass"><small>Article 2</small><h3>Your Substack piece goes here</h3></article><article class="glass"><small>Article 3</small><h3>Your Substack piece goes here</h3></article></div>
-  <a class="btn solid" href="https://substack.com/@leandrozheng" target="_blank" rel="noopener">Read my Substack ↗</a></section>
 </main>
-<div class="looks glass" role="group" aria-label="Choose a look"><span>Look</span><button data-look="sunday">Sunday</button><button data-look="arena">Arena</button><button data-look="press">Press box</button></div>
 <footer class="wrap"><h2>Got a roster spot?</h2><a class="btn solid" href="mailto:leandrozh068@gmail.com">leandrozh068@gmail.com</a> <a class="btn" href="https://linkedin.com/in/leandro-zheng" target="_blank" rel="noopener">LinkedIn ↗</a></footer>
 <script src="main.js"></script>
 </body>
