@@ -108,3 +108,14 @@ if (!calm) setInterval(() => {
   slide = (slide + 1) % slides.length;
   slides[slide].classList.add('on');
 }, 3500);
+
+// Light and dark mode
+const root = document.documentElement, themeBtn = $('#theme');
+const label = () => themeBtn.setAttribute('aria-label', `Switch to ${root.dataset.theme === 'dark' ? 'light' : 'dark'} mode`);
+themeBtn.onclick = () => {
+  const dark = root.dataset.theme !== 'dark';
+  if (dark) root.dataset.theme = 'dark'; else delete root.dataset.theme;
+  try { localStorage.setItem('theme', dark ? 'dark' : 'light'); } catch {}
+  label();
+};
+label();

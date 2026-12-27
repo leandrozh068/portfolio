@@ -151,11 +151,10 @@ footer.wrap{padding-bottom:110px}}
 .hero h1.intro{font-size:clamp(34px,3.9vw,50px)}
 #home .wrap{padding-top:64px}
 nav.side{width:56px;padding:6px;border-radius:20px;left:18px}
-.side .links{gap:4px}.side .links a{width:44px;padding:7px 0;font-size:10px;border-radius:14px;transition:background-color .25s,translate .25s}
+.side .links{gap:4px}.side .links a{width:44px;padding:7px 0;font-size:10px;border-radius:14px;transition:background-color .25s}
 .side svg{width:18px;height:18px;transform-origin:50% 60%}
 .side .links a:hover:not([aria-current]){background:var(--sage)}
 .side .links a:nth-child(even):hover:not([aria-current]){background:var(--lav)}
-.side .links a:hover{translate:4px 0}
 .side a:is(:hover,:focus-visible)[href="#home"] svg{animation:hop .6s ease}
 .side a:is(:hover,:focus-visible)[href="#work"] svg{animation:swingbag .7s ease}
 .side a:is(:hover,:focus-visible)[href="#about"] svg{animation:nod .7s ease}
@@ -164,4 +163,31 @@ nav.side{width:56px;padding:6px;border-radius:20px;left:18px}
 @keyframes swingbag{25%{rotate:-16deg}55%{rotate:12deg}80%{rotate:-5deg}}
 @keyframes nod{30%{translate:0 3px;scale:1.1 .92}60%{translate:0 -3px}}
 @media(max-width:800px){.banner{height:280px;border-radius:100px 100px 12px 12px}#home .wrap{padding-top:16px}
-nav.side{width:auto;left:50%}.side .links a{width:58px}.side .links a:hover{translate:0 -3px}}
+nav.side{width:auto;left:50%}.side .links a{width:58px}}
+
+/* dock: navigation, then the theme button on its own */
+.dock{position:fixed;left:18px;top:50%;translate:0 -50%;z-index:20;display:flex;flex-direction:column;align-items:center;gap:12px}
+.dock nav.side{position:static;translate:none;margin:0}
+#theme{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+#theme svg{grid-area:1/1;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:rotate .6s,scale .6s,opacity .4s}
+#theme .sun{opacity:0;rotate:-120deg;scale:.3}
+[data-theme=dark] #theme .sun{opacity:1;rotate:0deg;scale:1}[data-theme=dark] #theme .moon{opacity:0;rotate:120deg;scale:.3}
+#theme:hover .moon{animation:nod .7s ease}[data-theme=dark] #theme:hover .sun{animation:spin .9s ease}
+@media(max-width:800px){.dock{top:auto;bottom:12px;left:50%;translate:-50%;flex-direction:row;gap:8px}nav.side{left:auto}}
+
+/* portrait cutout on cream */
+.me,.photo{background:#f8f1e1}
+.me img{object-position:50% 0}
+.photo img{object-position:50% 30%}
+
+/* dark mode */
+[data-theme=dark]{color-scheme:dark;--bg:#171a17;--ink:#f8f1e1;--card:#232823;--on:#171a17;--pop:#a9c99d;--cream:#171a17;--glass:#2a302acc;--edge:#ffffff1f}
+[data-theme=dark] #crowd{opacity:.12}
+[data-theme=dark] .hero mark,[data-theme=dark] .tag{color:#1f2420}
+[data-theme=dark] .hero mark.mk{color:#2f5236}[data-theme=dark] .hero mark.ds{color:#4d349b}
+[data-theme=dark] :is(.face,.stub,.tile){background:#f8f1e1;color:#1f2420}
+[data-theme=dark] .face .hand{color:#6b4fc0}
+[data-theme=dark] .me{border-color:#2f352f}
+[data-theme=dark] .certs div{background:linear-gradient(160deg,#4f6b48 0 30%,var(--card) 30%)}
+[data-theme=dark] .certs div:nth-child(even){background:linear-gradient(160deg,#5d4d91 0 30%,var(--card) 30%)}
+[data-theme=dark] .pit{background:#ffffff0a}
