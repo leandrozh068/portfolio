@@ -95,3 +95,44 @@ function show() {
 }
 addEventListener('hashchange', show);
 show();
+
+// Crowd art (placeholder until real photos are added)
+function paint(canvas, hero) {
+  const w = canvas.width = hero ? 1200 : 900, h = canvas.height = hero ? 440 : 1000;
+  const x = canvas.getContext('2d'), css = getComputedStyle(document.body);
+  const cols = ['--pop', '--c2', '--c3'].map(v => css.getPropertyValue(v).trim());
+  let s = 7; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  const g = x.createLinearGradient(0, 0, 0, h);
+  g.addColorStop(0, hero ? '#232a55' : css.getPropertyValue('--bg')); g.addColorStop(1, hero ? cols[1] : cols[2]);
+  x.fillStyle = g; x.fillRect(0, 0, w, h);
+  const skin = ['#f1c7a3', '#c98d62', '#8d5a3b', '#5a3825', '#e8ad85'];
+  for (let y = hero ? 130 : 160, row = 0; y < h + 40; y += hero ? 30 : 46, row++) {
+    const size = (hero ? 8 : 14) + row * (hero ? 1.4 : .8);
+    for (let px = r() * size; px < w; px += size * 2.1) {
+      const py = y + r() * size, c = r() < .75 ? cols[r() * 3 | 0] : '#ffffff';
+      x.strokeStyle = x.fillStyle = c; x.lineWidth = size * .42; x.lineCap = 'round';
+      if (r() < .22) { x.beginPath(); x.moveTo(px - size * .7, py + size); x.lineTo(px - size * 1.2, py - size * 1.3); x.moveTo(px + size * .7, py + size); x.lineTo(px + size * 1.2, py - size * 1.3); x.stroke(); }
+      x.beginPath(); x.ellipse(px, py + size * 1.6, size, size * 1.4, 0, 0, 7); x.fill();
+      x.fillStyle = skin[r() * 5 | 0]; x.beginPath(); x.arc(px, py, size * .62, 0, 7); x.fill();
+    }
+  }
+  for (let i = 0; i < (hero ? 70 : 90); i++) { x.fillStyle = i % 3 ? '#fff' : cols[i % 3]; x.save(); x.translate(r() * w, r() * h); x.rotate(r() * 6); x.fillRect(0, 0, 9, 4); x.restore(); }
+}
+const repaint = () => { paint($('#crowd'), false); paint($('#stands'), true); };
+function setLook(look) {
+  document.documentElement.dataset.look = look;
+  $$('.looks button').forEach(b => b.setAttribute('aria-pressed', b.dataset.look === look));
+  try { localStorage.setItem('look', look); } catch {}
+  repaint();
+}
+$$('.looks button').forEach(b => b.onclick = () => setLook(b.dataset.look));
+$$('[data-kit]').forEach(b => b.addEventListener('click', () => setTimeout(repaint, 450)));
+let saved; try { saved = localStorage.getItem('look'); } catch {}
+setLook(['sunday', 'arena', 'press'].includes(saved) ? saved : 'sunday');
+
+// Draggable stickers
+$$('.sticker').forEach(el => {
+  let sx, sy, dx = 0, dy = 0;
+  el.onpointerdown = e => { sx = e.clientX - dx; sy = e.clientY - dy; el.setPointerCapture(e.pointerId); };
+  el.onpointermove = e => { if (el.hasPointerCapture(e.pointerId)) { dx = e.clientX - sx; dy = e.clientY - sy; el.style.translate = `${dx}px ${dy}px`; } };
+});

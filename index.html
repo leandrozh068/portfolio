@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html data-look="sunday" lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Leandro Zheng | Sports marketing and design</title>
@@ -8,6 +8,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<canvas id="crowd" aria-hidden="true"></canvas><div id="veil"></div>
 <div id="wipe" aria-hidden="true"></div>
 <div class="lights" aria-hidden="true"><i></i><i></i><i></i></div>
 <nav class="glass">
@@ -18,23 +19,20 @@
 <main>
 <section class="page" id="home" aria-label="Home">
   <div class="wrap">
+    <div class="hero-wrap">
+    <div class="sticker" style="--r:-8deg;left:-18px;top:36px">coconut matcha<br>powered 🥥</div>
+    <div class="sticker round" style="--r:10deg;right:-14px;top:10px">#1<br>fan</div>
+    <div class="sticker ticket" style="--r:6deg;right:24px;bottom:-24px">ADMIT ONE 🎟<br>sec. LZ · row 26</div>
     <div class="screen">
-      <svg viewBox="0 0 1000 380" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-        <defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--sky1)"/><stop offset="1" style="stop-color:var(--sky2)"/></linearGradient>
-        <radialGradient id="glow"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-        <pattern id="crowd" width="14" height="12" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.6" fill="#fff" opacity=".28"/><circle cx="11" cy="10" r="2.6" fill="var(--pop)" opacity=".4"/></pattern></defs>
-        <rect width="1000" height="380" fill="url(#sky)"/>
-        <circle class="flare" cx="150" cy="70" r="110" fill="url(#glow)"/><circle class="flare" cx="850" cy="70" r="110" fill="url(#glow)"/>
-        <path d="M0 170Q500 90 1000 170V270H0Z" fill="#0006"/><path d="M0 170Q500 90 1000 170V270H0Z" fill="url(#crowd)"/>
-        <path d="M0 260H1000V380H0Z" fill="#1f7a4d"/><path d="M180 260L60 380H220L290 260ZM420 260L380 380H540L540 260ZM660 260L700 380H860L770 260Z" fill="#fff" opacity=".07"/>
-        <path d="M370 380a130 120 0 0 1 260 0Z" fill="var(--pop)"/>
-      </svg>
+      <canvas id="stands" aria-hidden="true"></canvas><div class="half"></div>
       <span class="bug glass"><span class="dot"></span>LIVE</span>
       <div class="third glass"><b>LEANDRO ZHENG</b><span data-home="Sports marketing · UC San Diego" data-away="Sports design · UC San Diego"></span></div>
+    </div>
     </div>
     <h1 class="intro" data-home="I'm <em>Leandro</em>, a marketer making fans feel <span>part of the game</span>" data-away="I'm <em>Leandro</em>, a designer shaping how fans <span>show up</span>"></h1>
     <p class="prev">Previously at the NFL and United Soccer League. Now with UC San Diego Athletics.</p>
     <p class="center"><a class="btn solid" href="#work">Watch the highlights →</a></p>
+    <p class="note">psst, switch kits up top ↑</p>
     <div class="cards top"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3></article></div>
   </div>
   <div class="ticker glass" aria-hidden="true"><div>TOP PLAY ★ 350K+ WEB VIEWS ON FLAG CHAMPIONSHIPS BANNERS ★ 150K+ VIEWS ACROSS 6 TRITONS POSTS ★ 23 DIVISION I PROGRAMS ★ TOP PLAY ★ 350K+ WEB VIEWS ON FLAG CHAMPIONSHIPS BANNERS ★ 150K+ VIEWS ACROSS 6 TRITONS POSTS ★ 23 DIVISION I PROGRAMS ★ </div></div>
@@ -74,6 +72,7 @@
   <div class="posts"><article class="glass"><small>Article 1</small><h3>Your Substack piece goes here</h3></article><article class="glass"><small>Article 2</small><h3>Your Substack piece goes here</h3></article><article class="glass"><small>Article 3</small><h3>Your Substack piece goes here</h3></article></div>
   <a class="btn solid" href="https://substack.com/@leandrozheng" target="_blank" rel="noopener">Read my Substack ↗</a></section>
 </main>
+<div class="looks glass" role="group" aria-label="Choose a look"><span>Look</span><button data-look="sunday">Sunday</button><button data-look="arena">Arena</button><button data-look="press">Press box</button></div>
 <footer class="wrap"><h2>Got a roster spot?</h2><a class="btn solid" href="mailto:leandrozh068@gmail.com">leandrozh068@gmail.com</a> <a class="btn" href="https://linkedin.com/in/leandro-zheng" target="_blank" rel="noopener">LinkedIn ↗</a></footer>
 <script src="main.js"></script>
 </body>
