@@ -237,3 +237,9 @@ background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 .pile .stk{position:relative;left:auto;top:auto;width:calc(var(--w)*.6)}
 .hint{position:static;justify-content:center;margin-top:10px}
 .hint+h1.intro{margin-top:22px!important}}
+
+/* doodles live on the paper: above the grid, under the hero and cards */
+body:after{z-index:-2}
+#ink{z-index:-1}
+.cards article,.writing,.stub,.certs div{background-color:var(--card)}
+.cards article{background:var(--card)}

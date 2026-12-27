@@ -50,7 +50,7 @@ $$('.filters button').forEach(b => b.onclick = () => {
 const jobs = [
   ['Jan 2025', 'United Soccer League', 'Digital Services Intern', 'Jan – May 2025', ['CMS web building', 'Web analytics', 'Campaign activation', 'Club support']],
   ['Apr 2025', 'UC San Diego University Centers', 'Digital Web Marketing Assistant', 'Apr 2025 – Present', ['CMS web building', 'Web analytics', 'Event marketing', 'Content creation']],
-  ['Sep 2025', 'UC San Diego Athletics', 'Lead Digital Marketing Intern', 'Sep 2025 – Present', ['Social strategy', 'Content creation', 'Copywriting', 'Analytics reporting']],
+  ['Sep 2025', 'UC San Diego Athletics', 'Lead Athletics Digital Marketing Intern', 'Sep 2025 – Present', ['Social strategy', 'Content creation', 'Copywriting', 'Analytics reporting']],
   ['May 2026', 'Adwave', 'Creative Strategist', 'May 2026 – Present', ['Branding', 'Campaign strategy', 'Creative communication']],
   ['Jun 2026', 'National Football League', 'Product Ops & Design Intern', 'Jun – Aug 2026', ['Product design', 'CMS web building', 'Analytics reporting']]
 ];
@@ -126,7 +126,7 @@ const draw = () => {
   strokes.forEach(s => { pen.strokeStyle = s.c; pen.beginPath(); s.p.forEach(([a, b], i) => i ? pen.lineTo(a, b) : pen.moveTo(a, b)); pen.stroke(); });
 };
 new ResizeObserver(draw).observe(ink);
-const blank = 'html, body, main, section, header, footer, .wrap, .banner, .swirl, .slides, .blob, .cards, .bio, .hint, .doodle-hint';
+const blank = 'html, body, main, section, header, footer, .wrap, .cards, .bio, .hint, .doodle-hint';
 addEventListener('pointerdown', e => {
   if (e.pointerType === 'touch' || e.button || !e.target.matches(blank)) return;
   e.preventDefault();
