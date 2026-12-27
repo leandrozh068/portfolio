@@ -7,8 +7,12 @@ function setKit(kit) {
   $$('[data-home]').forEach(el => el.innerHTML = el.dataset[kit]);
   $$('[data-kit]').forEach(b => b.setAttribute('aria-pressed', b.dataset.kit === kit));
   // lead with the work that fits the kit
-  $$('.cards article').forEach(a => a.style.order = a.dataset.type === kit ? 0 : 1);
+  $$('.cards').forEach(g => {
+    const list = [...g.children].sort((a, b) => (a.dataset.type !== kit) - (b.dataset.type !== kit) || a.dataset.i - b.dataset.i);
+    list.forEach((a, n) => { a.style.order = n; if (g.classList.contains('top')) a.style.display = n < 3 ? 'block' : 'none'; });
+  });
 }
+$$('.cards').forEach(g => [...g.children].forEach((a, i) => a.dataset.i = i));
 $$('[data-kit]').forEach(b => b.onclick = () => {
   if (b.getAttribute('aria-pressed') === 'true') return;
   if (calm) return setKit(b.dataset.kit);
@@ -28,20 +32,9 @@ pass.onpointermove = e => {
 };
 pass.onpointerleave = () => pass.removeAttribute('style');
 
-// Scoreboard counts up once when seen
-if (!calm) new IntersectionObserver(([en], io) => {
-  if (!en.isIntersecting) return;
-  io.disconnect();
-  $$('[data-n]').forEach(el => {
-    let t0;
-    const step = t => { t0 ??= t; const p = Math.min((t - t0) / 1400, 1); el.textContent = Math.round(el.dataset.n * p); if (p < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
-  });
-}, { threshold: .4 }).observe($('.board'));
-
 // Decorative countdown
 let secs = 7 * 3600 + 13 * 60 + 57;
-if (!calm) setInterval(() => { secs--; $('#clock').textContent = [secs / 3600, secs / 60 % 60, secs % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':'); }, 1000);
+if (!calm) setInterval(() => { secs--; const text = [secs / 3600, secs / 60 % 60, secs % 60].map(n => String(Math.floor(n)).padStart(2, '0')).join(':'); $$('.count b').forEach(c => c.textContent = text); }, 1000);
 
 // Draggable locker (placeholders until real files are added)
 const kinds = ['Graphics', 'Articles', 'Figma', 'Posts', 'Editing'];
@@ -91,3 +84,14 @@ jobs.forEach((j, i) => {
   $('#season').append(b);
   if (i === jobs.length - 1) b.click();
 });
+
+// Tabs
+const pages = $$('.page');
+function show() {
+  const id = pages.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  pages.forEach(p => p.classList.toggle('on', p.id === id));
+  $$('.links a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  scrollTo({ top: 0, behavior: 'instant' });
+}
+addEventListener('hashchange', show);
+show();
