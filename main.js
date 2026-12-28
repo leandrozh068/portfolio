@@ -155,24 +155,6 @@ themeBtn.onclick = () => {
 };
 label();
 
-// Stickers: drag them anywhere, or move with arrow keys
-let top_ = 10;
-$$('.stk').forEach(el => {
-  let x = 0, y = 0, start;
-  const put = (nx, ny) => { x = nx; y = ny; el.style.translate = `${x}px ${y}px`; };
-  const side = () => { const r = el.getBoundingClientRect(), c = r.left + r.width / 2; el.dataset.side = c > innerWidth - 130 ? 'right' : c < 130 ? 'left' : ''; };
-  el.addEventListener('pointerenter', side); el.addEventListener('focus', side); el.addEventListener('pointerup', side);
-  el.onpointerdown = e => { side(); start = [e.clientX - x, e.clientY - y]; el.style.zIndex = ++top_; el.setPointerCapture(e.pointerId); el.classList.add('held'); };
-  el.onpointermove = e => { if (start) { put(e.clientX - start[0], e.clientY - start[1]); side(); } };
-  el.onpointerup = el.onpointercancel = () => { start = null; el.classList.remove('held'); };
-  el.onkeydown = e => {
-    const d = { ArrowLeft: [-20, 0], ArrowRight: [20, 0], ArrowUp: [0, -20], ArrowDown: [0, 20] }[e.key];
-    if (d) { e.preventDefault(); el.style.zIndex = ++top_; put(x + d[0], y + d[1]); }
-  };
-  el.reset = () => { put(0, 0); el.style.zIndex = ''; el.blur(); };
-});
-$('#restack').onclick = () => $$('.stk').forEach(el => el.reset());
-
 // Doodle pad: drawing only happens inside the box
 const ink = $('#ink'), pen = ink.getContext('2d'), erase = $('#erase');
 let strokes = [], line = null;
