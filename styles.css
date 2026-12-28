@@ -362,3 +362,8 @@ body #ink{border:1px solid #ffffffd9}
 [data-mode=dark] body .cards article,[data-mode=dark] body .certs div,[data-mode=dark] body .writing,[data-mode=dark] body .glass,[data-mode=dark] body #ink,[data-mode=dark] body .btn:not(.solid){
 background-color:#ffffff0f;border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff26,0 14px 40px #0006}
 [data-mode=dark] body .certs div{background-image:linear-gradient(160deg,#ffffff14,#ffffff05)}
+/* typing greeting */
+.type{display:block;height:1.45em;line-height:1.45;white-space:pre}
+.type .pre:lang(zh-Hant),.type .nm:lang(zh-Hant){font-family:"Noto Serif TC","Songti TC",PMingLiU,serif;font-style:normal;font-size:.9em}
+.caret{display:inline-block;width:2px;height:.9em;margin-left:3px;vertical-align:-.1em;background:var(--pop);animation:caret 1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}

@@ -175,3 +175,32 @@ if (me) {
     img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
   });
 }
+
+// typing greeting: English and Chinese names on a loop
+const typed = document.querySelector('.type');
+if (typed && !calm) {
+  const pre = typed.querySelector('.pre'), nm = typed.querySelector('.nm');
+  const hi = "Hey! I'm ", nh = '你好！我是 ';
+  const lines = [[hi, 'Leandro'], [hi, '鄭若文'], [nh, 'Leandro'], [nh, '鄭若文']];
+  const wait = ms => new Promise(done => setTimeout(done, ms));
+  const chinese = c => /[\u3000-\u9fff\uff00-\uffef]/.test(c);
+  const type = async (el, text) => {
+    el.lang = chinese(text[0]) ? 'zh-Hant' : 'en';
+    for (const c of text) { el.textContent += c; await wait(chinese(c) ? 220 : 95); }
+  };
+  const wipe = async el => {
+    while (el.textContent) { el.textContent = Array.from(el.textContent).slice(0, -1).join(''); await wait(50); }
+  };
+  (async () => {
+    let i = 0;
+    for (;;) {
+      await wait(1600);
+      const [was] = lines[i];
+      i = (i + 1) % lines.length;
+      const [greet, name] = lines[i];
+      await wipe(nm);
+      if (greet !== was) { await wipe(pre); await wait(250); await type(pre, greet); }
+      await type(nm, name);
+    }
+  })();
+}
