@@ -430,3 +430,6 @@ body.study{overflow-x:clip;overflow-y:visible}
 .case .phones{max-width:none;gap:0 40px;padding:24px 40px 8px;border-radius:16px;background:#8881}
 .case .phones img{width:min(300px,100%);margin-inline:auto}
 @media(max-width:700px){.case .phones{gap:0 12px;padding:14px 12px 4px}}
+/* app screens: no panel, outer edges on the column */
+.case .phones{gap:24px;padding:0;background:none}.case .phones img{width:100%}
+@media(max-width:700px){.case .phones{gap:12px;padding:0}}
