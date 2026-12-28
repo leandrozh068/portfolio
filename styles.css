@@ -15,7 +15,7 @@ a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 .btn{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none;margin:0 6px 10px 0;transition:translate .2s}
 .btn:hover{translate:0 -3px}.solid{background:var(--pop);border-color:var(--pop);color:var(--on)}
 nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 24px;background:var(--bg)}
-.logo{font:28px InstSerif,serif;text-decoration:none}
+.logo{font:28px var(--serif);text-decoration:none}
 .links{display:flex;gap:28px}.links a{text-decoration:none;font-weight:600}
 .kit,.filters{display:flex;gap:4px;flex-wrap:wrap}
 .kit{border:2px solid var(--ink);border-radius:99px;padding:3px}
@@ -30,7 +30,7 @@ button[aria-pressed=true]:not(#pass){background:var(--pop);color:var(--on)}
 .back{transform:rotateY(180deg)}
 .strip{align-self:stretch;margin:0 -22px 18px;padding:26px 22px 10px;border-radius:22px 22px 0 0;background:#14231c;color:#fff;font:600 15px InstSans;letter-spacing:4px}
 .photo{align-self:stretch;height:160px;border:2px dashed #999;border-radius:12px;display:grid;place-items:center;color:#777;margin-bottom:12px}
-.name{font:44px/1 InstSerif,serif}.role{font-weight:600;letter-spacing:4px;margin-top:6px}
+.name{font:44px/1 var(--serif)}.role{font-weight:600;letter-spacing:4px;margin-top:6px}
 .face .hand{color:#6b46e5;margin-top:auto;align-self:flex-end}
 .row{display:block;margin-bottom:12px;line-height:1.35}.row b{display:block;font:600 11px InstSans;text-transform:uppercase;color:#666}
 .bars{margin-top:auto;align-self:stretch;height:36px;background:repeating-linear-gradient(90deg,#14231c 0 3px,transparent 3px 6px,#14231c 6px 7px,transparent 7px 11px)}
@@ -61,7 +61,7 @@ button[aria-pressed=true]:not(#pass){background:var(--pop);color:var(--on)}
 .gap{margin-top:80px}
 .certs{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
 .certs div{aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;border-radius:16px;border:6px solid var(--card);background:linear-gradient(150deg,var(--pop) 0 45%,#14231c 45%);color:#fff;transition:rotate .3s,translate .3s}
-.certs div:hover{rotate:-3deg;translate:0 -8px}.certs b{font:28px/1.1 InstSerif,serif}
+.certs div:hover{rotate:-3deg;translate:0 -8px}.certs b{font:28px/1.1 var(--serif)}
 @media(max-width:800px){.links{order:3;width:100%;justify-content:space-between}.hero,.cards,.board{grid-template-columns:1fr}.certs{grid-template-columns:1fr 1fr}.certs b{font-size:19px}nav{position:static}.scene{height:260px}.match{font-size:22px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 
@@ -91,7 +91,7 @@ mark{color:inherit;padding:0 .12em;border-radius:6px}mark.mk,.tag.mk{background:
 .tags{display:flex;gap:6px;margin-top:8px}.tag{border-radius:99px;padding:2px 12px;font-size:13px}
 .web{display:grid;place-items:center;background:var(--c);font-size:48px}
 .bio{display:grid;grid-template-columns:1.5fr 1fr;gap:32px;align-items:center;margin-bottom:64px}
-.writing{display:block;border-radius:24px;padding:28px;text-decoration:none}.writing span{display:block}.writing b{font:34px InstSerif,serif}
+.writing{display:block;border-radius:24px;padding:28px;text-decoration:none}.writing span{display:block}.writing b{font:34px var(--serif)}
 .lanyard:before{background:var(--lav-d)}
 .face{color:#1f2420}.strip{background:#2c322d}.face .hand{color:var(--lav-d)}
 .certs div{background:linear-gradient(160deg,var(--sage) 0 30%,var(--card) 30%);color:var(--ink);box-shadow:0 10px 30px #2a2a4a1f}
@@ -103,7 +103,7 @@ nav.glass{position:static;border-radius:24px;justify-content:center}.links{justi
 .screen{border-radius:90px 90px 20px 20px;margin-top:0;height:360px}.jumbo{width:66%}.side{top:auto;bottom:12px;background:#fffc;border-radius:99px;padding:0 10px;font-size:20px;z-index:2}.side.left{left:8px}.side.right{right:8px}
 .jumbo figcaption{font-size:18px;bottom:22%}}
 html{overflow-x:clip}
-h1,h2,h3{font-family:InstSerif,serif;font-weight:400;line-height:1.05;letter-spacing:-.005em}h1.intro{line-height:1.12}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.05;letter-spacing:-.005em}h1.intro{line-height:1.12}
 
 .slides,.swirl{position:absolute;inset:0;overflow:hidden}
 .slides{z-index:-3;background:#bbb}
@@ -219,7 +219,7 @@ background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 .stk:hover,.stk:focus-visible,.stk.held{z-index:999!important}
 .stk:hover img{scale:1.08}.stk.held{cursor:grabbing}.stk.held img{scale:1.14;filter:drop-shadow(0 16px 14px #0005)}
 .tip{position:absolute;bottom:calc(100% + 10px);left:50%;translate:-50%;width:max-content;max-width:220px;background:#2c322d;color:#f8f1e1;border-radius:12px;padding:8px 12px;font:13px/1.35 InstSans,sans-serif;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
-.tip b{display:block;font:18px/1.2 InstSerif,serif;font-weight:400;color:#d5e5cf}
+.tip b{display:block;font:18px/1.2 var(--serif);font-weight:400;color:#d5e5cf}
 .stk[data-side=right] .tip{left:auto;right:0;translate:none}.stk[data-side=left] .tip{left:0;translate:none}
 .stk:hover .tip,.stk:focus-visible .tip,.stk.held .tip{opacity:1}
 .hint{position:absolute;right:30px;top:calc(clamp(270px,27vw,340px) + 8px);display:flex;gap:10px;align-items:center;font:600 20px Caveat,cursive;color:var(--pop)}
@@ -290,3 +290,6 @@ footer.foot:after{right:0;background:radial-gradient(circle at 0 0,transparent 5
 .made{border-top:1px solid #f8f1e133;margin-top:12px;padding-top:16px;text-align:center;font-size:13px;opacity:.8}
 .contact :focus-visible{outline-color:#f8f1e1}
 @media(max-width:800px){footer.foot{padding-bottom:130px}.hi{left:auto;right:12px;top:24px}}
+
+/* headline serif: IvyPresto once the Adobe Fonts embed is added, Instrument Serif until then */
+:root{--serif:"ivypresto-display",InstSerif,serif}
