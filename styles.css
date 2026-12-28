@@ -345,3 +345,6 @@ html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),
 #ink{--grid:#4f7a5722;--grid-bold:#7558c940;background-image:linear-gradient(var(--grid-bold) 1px,transparent 1px),linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 [data-mode=dark] #ink{--grid:#f8f1e114;--grid-bold:#f8f1e128}
 .moonface{rotate:-90deg}
+/* paper grain so the background isn't flat */
+body:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.32;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
+[data-mode=dark] body:after{opacity:.14;filter:invert(1)}
