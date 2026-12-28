@@ -428,7 +428,45 @@ $$('.ig').forEach(post => {
     if (!on) return;
     move(b.querySelector('.tick'), [{ scale: 0 }, { scale: 0, offset: .3 }, { scale: 1.4, offset: .75 }, { scale: 1 }], 420);
   };
-  q('.cap-more')?.addEventListener('click', e => { q('.rest').hidden = false; e.target.remove(); });
+  // captions show two lines, then "… more", like the app
+  const cap = q('.ig-cap'), full = cap.innerHTML;
+  let open = false, width = 0;
+  const clip = keep => {
+    cap.innerHTML = full;
+    const walk = document.createTreeWalker(cap, NodeFilter.SHOW_ALL), nodes = [];
+    while (walk.nextNode()) if (walk.currentNode.nodeType === 3 || walk.currentNode.nodeName === 'BR') nodes.push(walk.currentNode);
+    let left = keep;
+    nodes.forEach(n => {
+      const chars = n.nodeType === 3 ? Array.from(n.textContent) : [''];
+      if (left <= 0) n.remove();
+      else if (n.nodeType === 3 && chars.length > left) n.textContent = chars.slice(0, left).join('').trimEnd();
+      left -= chars.length;
+    });
+    cap.querySelectorAll('a').forEach(a => { if (!a.textContent) a.remove(); });
+    while (cap.lastChild && (cap.lastChild.nodeName === 'BR' || !cap.lastChild.textContent.trim())) cap.lastChild.remove();
+    const more = document.createElement('button');
+    more.type = 'button'; more.className = 'cap-more'; more.textContent = '… more';
+    more.onclick = () => { open = true; cap.innerHTML = full; };
+    cap.append(more);
+  };
+  const fit = () => {
+    cap.innerHTML = full;
+    const css = getComputedStyle(cap);
+    const max = parseFloat(css.lineHeight) * 2 + parseFloat(css.paddingTop) + parseFloat(css.paddingBottom) + 2;
+    if (cap.offsetHeight <= max) return;
+    let lo = 0, hi = Array.from(cap.textContent).length + cap.querySelectorAll('br').length;
+    while (lo < hi) {
+      const mid = Math.ceil((lo + hi) / 2);
+      clip(mid);
+      if (cap.offsetHeight <= max) lo = mid; else hi = mid - 1;
+    }
+    clip(lo);
+  };
+  // also runs when the page is first shown, since a hidden caption has no size to measure
+  new ResizeObserver(() => {
+    if (!open && post.clientWidth && post.clientWidth !== width) { width = post.clientWidth; fit(); }
+  }).observe(post);
+  document.fonts?.ready.then(() => { if (!open && post.clientWidth) fit(); });
   q('.talk').onclick = () => { form.hidden = !form.hidden; q('.talk').setAttribute('aria-expanded', !form.hidden); if (!form.hidden) input.focus(); };
   form.onsubmit = e => {
     e.preventDefault();

@@ -561,7 +561,7 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .swipe .count{position:absolute;top:12px;right:12px;padding:4px 10px;border-radius:999px;background:#121212b3;color:#fff;font-size:12px;font-variant-numeric:tabular-nums;pointer-events:none}
 .swipe .arrow{position:absolute;top:50%;translate:0 -50%;width:28px;height:28px;padding:0 0 3px;border:0;border-radius:50%;background:#ffffffd9;color:#14141c;font-size:20px;line-height:1;cursor:pointer;box-shadow:0 2px 8px #0005}
 .swipe .arrow[hidden]{display:none}.swipe .prev{left:10px}.swipe .next{right:10px}
-.cap-more{border:0;background:none;padding:0 0 0 4px;color:inherit;opacity:.55;cursor:pointer;font:inherit}.ig-cap .rest a{color:#00376b;text-decoration:none}[data-mode=dark] .ig-cap .rest a{color:#9cc4f0}
+.cap-more{border:0;background:none;padding:0;white-space:nowrap;color:inherit;opacity:.55;cursor:pointer;font:inherit}.ig-cap a{color:#00376b;text-decoration:none}[data-mode=dark] .ig-cap a{color:#9cc4f0}
 /* post icons and interactions */
 .ig-bar svg{width:25px;height:25px;stroke-width:1.9;overflow:visible}.ig-bar button{position:relative}
 .ig-bar .like[aria-pressed=true]{color:#ff0f5b!important}
