@@ -433,3 +433,5 @@ body.study{overflow-x:clip;overflow-y:visible}
 /* app screens: no panel, outer edges on the column */
 .case .phones{gap:24px;padding:0;background:none}.case .phones img{width:100%}
 @media(max-width:700px){.case .phones{gap:12px;padding:0}}
+.case .phones{gap:40px}.case .phones img{width:min(300px,100%)}
+@media(max-width:700px){.case .phones{gap:12px}}
