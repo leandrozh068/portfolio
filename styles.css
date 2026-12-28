@@ -509,3 +509,16 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .toc button:hover{background:none;opacity:1;translate:3px 0}
 .toc button[aria-current]{background:none;color:var(--pop);opacity:1;font-weight:700}
 }
+/* team and color pickers */
+.tcard{background:linear-gradient(145deg,var(--c,#4f7a57),var(--c,#9a86d3) 55%,color-mix(in srgb,var(--c,#d5e5cf) 45%,#fff))}
+.tc-top{text-shadow:0 1px 3px #0008}
+.tc-team{margin-top:6px;padding:3px 6px;border-radius:6px;background:#1f2420cc;color:#fff;font:600 12px/1.4 InstSans,sans-serif}
+.picks{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:18px}
+.picks label{display:flex;flex-direction:column;gap:4px;text-align:left;font-size:12px;font-weight:600;width:220px}
+.picks select{padding:9px 10px;border-radius:12px;border:1px solid var(--edge);background:var(--card);color:var(--ink);font:14px InstSans,sans-serif}
+.swatches{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px;border:0;margin-top:16px;padding:0}
+.swatches legend{font-size:12px;font-weight:600;margin:0 auto 6px}
+.swatches label{position:relative;cursor:pointer}.swatches label input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.swatches i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge);box-shadow:0 2px 8px #0002;pointer-events:none}
+.swatches input:checked+i{outline:3px solid var(--ink);outline-offset:2px}.swatches input:focus-visible+i{outline:3px solid var(--pop);outline-offset:2px}
+.swatches input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}

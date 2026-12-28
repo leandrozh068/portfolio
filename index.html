@@ -108,7 +108,10 @@
       <p class="tc-top"><span>ROOKIE</span><span id="gno">No. 001</span></p>
       <div class="art"><svg class="avatar" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="20"/><path d="M14 100c2-50 70-50 72 0z"/></svg><canvas id="sig" width="520" height="220" aria-label="Autograph area: drag to sign"></canvas><span class="here" aria-hidden="true">sign here ✎</span></div>
       <input id="gname" maxlength="22" autocomplete="off" aria-label="Name on your card" placeholder="Your name">
+      <p class="tc-team" id="gteam">Free agent</p>
     </div>
+    <div class="picks"><label>League<select id="league"><option value="">Choose a league</option></select></label><label>Favorite team<select id="team" disabled><option value="">Pick a league first</option></select></label></div>
+    <fieldset class="swatches" id="colors"><legend>Card color</legend></fieldset>
     <p class="sign-row"><button type="button" class="btn" id="reroll">Random name</button><button type="button" class="btn" id="wipe">Clear autograph</button><button class="btn solid" id="add">Add to the binder</button></p>
     <p class="note" id="signmsg" role="status">Preview: cards are saved on this device only.</p>
   </form>

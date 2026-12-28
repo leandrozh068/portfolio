@@ -254,16 +254,51 @@ sig.onpointermove = e => {
   pen2 = p; signed = true;
 };
 sig.onpointerup = sig.onpointercancel = () => pen2 = null;
+// Favorite team (names only, no logos) and card color. League lineups are for the 2026 / 2026-27 seasons.
+const leagues = {
+  'NBA': 'Atlanta Hawks,Boston Celtics,Brooklyn Nets,Charlotte Hornets,Chicago Bulls,Cleveland Cavaliers,Dallas Mavericks,Denver Nuggets,Detroit Pistons,Golden State Warriors,Houston Rockets,Indiana Pacers,LA Clippers,Los Angeles Lakers,Memphis Grizzlies,Miami Heat,Milwaukee Bucks,Minnesota Timberwolves,New Orleans Pelicans,New York Knicks,Oklahoma City Thunder,Orlando Magic,Philadelphia 76ers,Phoenix Suns,Portland Trail Blazers,Sacramento Kings,San Antonio Spurs,Toronto Raptors,Utah Jazz,Washington Wizards',
+  'NFL': 'Arizona Cardinals,Atlanta Falcons,Baltimore Ravens,Buffalo Bills,Carolina Panthers,Chicago Bears,Cincinnati Bengals,Cleveland Browns,Dallas Cowboys,Denver Broncos,Detroit Lions,Green Bay Packers,Houston Texans,Indianapolis Colts,Jacksonville Jaguars,Kansas City Chiefs,Las Vegas Raiders,Los Angeles Chargers,Los Angeles Rams,Miami Dolphins,Minnesota Vikings,New England Patriots,New Orleans Saints,New York Giants,New York Jets,Philadelphia Eagles,Pittsburgh Steelers,San Francisco 49ers,Seattle Seahawks,Tampa Bay Buccaneers,Tennessee Titans,Washington Commanders',
+  'MLS': 'Atlanta United,Austin FC,CF Montréal,Charlotte FC,Chicago Fire,Colorado Rapids,Columbus Crew,D.C. United,FC Cincinnati,FC Dallas,Houston Dynamo,Inter Miami,LA Galaxy,LAFC,Minnesota United,Nashville SC,New England Revolution,New York City FC,New York Red Bulls,Orlando City,Philadelphia Union,Portland Timbers,Real Salt Lake,San Diego FC,San Jose Earthquakes,Seattle Sounders,Sporting Kansas City,St. Louis City,Toronto FC,Vancouver Whitecaps',
+  'NHL': 'Anaheim Ducks,Boston Bruins,Buffalo Sabres,Calgary Flames,Carolina Hurricanes,Chicago Blackhawks,Colorado Avalanche,Columbus Blue Jackets,Dallas Stars,Detroit Red Wings,Edmonton Oilers,Florida Panthers,Los Angeles Kings,Minnesota Wild,Montréal Canadiens,Nashville Predators,New Jersey Devils,New York Islanders,New York Rangers,Ottawa Senators,Philadelphia Flyers,Pittsburgh Penguins,San Jose Sharks,Seattle Kraken,St. Louis Blues,Tampa Bay Lightning,Toronto Maple Leafs,Utah Mammoth,Vancouver Canucks,Vegas Golden Knights,Washington Capitals,Winnipeg Jets',
+  'MLB': 'Arizona Diamondbacks,Athletics,Atlanta Braves,Baltimore Orioles,Boston Red Sox,Chicago Cubs,Chicago White Sox,Cincinnati Reds,Cleveland Guardians,Colorado Rockies,Detroit Tigers,Houston Astros,Kansas City Royals,Los Angeles Angels,Los Angeles Dodgers,Miami Marlins,Milwaukee Brewers,Minnesota Twins,New York Mets,New York Yankees,Philadelphia Phillies,Pittsburgh Pirates,San Diego Padres,San Francisco Giants,Seattle Mariners,St. Louis Cardinals,Tampa Bay Rays,Texas Rangers,Toronto Blue Jays,Washington Nationals',
+  'Premier League': 'Arsenal,Aston Villa,Bournemouth,Brentford,Brighton,Chelsea,Coventry City,Crystal Palace,Everton,Fulham,Hull City,Ipswich Town,Leeds United,Liverpool,Manchester City,Manchester United,Newcastle United,Nottingham Forest,Sunderland,Tottenham Hotspur',
+  'F1': 'Alpine,Aston Martin,Audi,Cadillac,Ferrari,Haas,McLaren,Mercedes,Racing Bulls,Red Bull Racing,Williams'
+};
+const league = $('#league'), team = $('#team'), card = $('.sign .tcard');
+Object.keys(leagues).forEach(n => league.add(new Option(n)));
+const teamLine = () => $('#gteam').textContent = team.value || 'Free agent';
+league.onchange = () => {
+  const list = leagues[league.value];
+  team.replaceChildren(new Option(list ? 'Choose a team' : 'Pick a league first', ''), ...(list ? list.split(',').map(t => new Option(t)) : []));
+  team.disabled = !list;
+  teamLine();
+};
+team.onchange = teamLine;
+let color = '';
+const tint = (el, c) => c ? el.style.setProperty('--c', c) : el.style.removeProperty('--c');
+const choose = c => { color = c; tint(card, c); };
+[['', 'Sage and lavender'], ['#1d3f8f', 'Royal blue'], ['#c8102e', 'Red'], ['#e8721c', 'Orange'], ['#f2b705', 'Gold'], ['#0f7a72', 'Teal'], ['#5b2a86', 'Purple'], ['#14141c', 'Black']].forEach(([c, n], i) => {
+  const l = document.createElement('label');
+  l.innerHTML = `<input type="radio" name="color" aria-label="${n}" ${i ? '' : 'checked'}><i style="background:${c || 'linear-gradient(135deg,#4f7a57,#9a86d3)'}"></i>`;
+  l.firstChild.onchange = () => choose(c);
+  $('#colors').append(l);
+});
+const custom = document.createElement('input');
+custom.type = 'color'; custom.value = '#2a9df4'; custom.setAttribute('aria-label', 'Pick any color');
+custom.oninput = () => { $$('#colors [type=radio]').forEach(o => o.checked = false); choose(custom.value); };
+$('#colors').append(custom);
 let fans = [];
 try { fans = JSON.parse(localStorage.getItem('lz-fans')) || []; } catch {}
 const num = n => `No. ${String(n).padStart(3, '0')}`;
 const paint = () => {
   $('#gno').textContent = num(fans.length + 1);
   wall.replaceChildren(...fans.map((f, i) => {
-    const d = $('.tcard').cloneNode(true), img = new Image(), nm = document.createElement('p');
+    const d = card.cloneNode(true), img = new Image(), nm = document.createElement('p');
     img.src = f.sig; img.alt = `Autograph of ${f.name}`; nm.textContent = f.name; nm.className = 'tc-name';
     d.querySelector('canvas').replaceWith(img);
     d.querySelector('input').replaceWith(nm);
+    const tl = d.querySelector('#gteam'); tl.removeAttribute('id'); tl.textContent = f.team || 'Free agent';
+    tint(d, f.color);
     const no = d.querySelector('#gno'); no.removeAttribute('id'); no.textContent = num(f.no || fans.length - i);
     return d;
   }));
@@ -275,7 +310,7 @@ $('#sign').onsubmit = e => {
   if (!signed) { $('#signmsg').textContent = 'Sign the card first.'; return; }
   const name = gname.value.trim();
   if (!name) { $('#signmsg').textContent = 'Add a name first.'; return; }
-  fans = [{ name, sig: sig.toDataURL(), no: (fans[0]?.no || fans.length) + 1 }, ...fans].slice(0, 24);
+  fans = [{ name, team: team.value, color, sig: sig.toDataURL(), no: (fans[0]?.no || fans.length) + 1 }, ...fans].slice(0, 24);
   try { localStorage.setItem('lz-fans', JSON.stringify(fans)); } catch {}
   $('#signmsg').textContent = "Your card is in the binder (saved on this device only).";
   paint(); clearSig(); gname.value = '';
