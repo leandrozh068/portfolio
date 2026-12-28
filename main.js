@@ -179,8 +179,8 @@ erase.onclick = () => { strokes = []; line = null; erase.hidden = true; draw(); 
 const me = document.querySelector('button.me');
 if (me) {
   const img = me.querySelector('img'), total = 3;
-  let n = 1;
-  for (let i = 2; i <= total; i++) new Image().src = `assets/me/${i}.webp`;
+  let n = 2; // opens on the headshot without the football
+  for (let i = 1; i <= total; i++) new Image().src = `assets/me/${i}.webp`;
   me.addEventListener('click', () => {
     n = n % total + 1;
     img.src = `assets/me/${n}.webp`;
@@ -216,3 +216,19 @@ if (typed && !calm) {
     }
   })();
 }
+
+// case study contents: jump to a section, and mark the one being read
+$$('.toc button').forEach(b => b.onclick = () =>
+  document.getElementById(b.dataset.to).scrollIntoView({ behavior: calm ? 'auto' : 'smooth' }));
+function spy() {
+  const toc = $('.case.on .toc');
+  if (!toc) return;
+  const items = [...toc.children];
+  let now = items.filter(b => document.getElementById(b.dataset.to).getBoundingClientRect().top < innerHeight * .4).pop() || items[0];
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) now = items.at(-1);
+  items.forEach(b => b === now ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current'));
+}
+addEventListener('scroll', spy, { passive: true });
+addEventListener('hashchange', spy);
+addEventListener('click', () => requestAnimationFrame(spy));
+spy();
