@@ -67,14 +67,14 @@ jobs.forEach((j, i) => {
 
 // Tabs
 const pages = $$('.page');
+let route = location.hash.slice(1);
 function show() {
-  const id = pages.some(p => p.id === location.hash.slice(1)) ? location.hash.slice(1) : 'home';
+  const id = pages.some(p => p.id === route) ? route : 'home';
   pages.forEach(p => p.classList.toggle('on', p.id === id));
-  $$('.links a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('.links a:not(.up)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  // case studies drop the hero and get a back arrow in the side nav
+  document.body.classList.toggle('study', !!$('.case.on'));
   scrollTo({ top: 0, behavior: 'instant' });
-  // case studies open at their title; the hero stays above
-  const study = $('.case.on');
-  if (study) study.scrollIntoView({ behavior: 'instant' });
   replay($('.banner'), 'squash', booted);
   booted = true;
 }
@@ -85,7 +85,16 @@ function replay(el, name, go = true) {
   void el.offsetWidth;
   el.classList.add(name);
 }
-addEventListener('hashchange', show);
+// switch pages in script, so links still work inside embedded previews
+addEventListener('click', e => {
+  const a = e.target.closest('a[href^="#"]');
+  if (!a || e.metaKey || e.ctrlKey || e.shiftKey || !pages.some(p => p.id === a.hash.slice(1))) return;
+  e.preventDefault();
+  route = a.hash.slice(1);
+  try { history.pushState(null, '', a.hash); } catch {}
+  show();
+});
+addEventListener('popstate', () => { route = location.hash.slice(1); show(); });
 show();
 
 
