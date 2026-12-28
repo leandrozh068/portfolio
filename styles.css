@@ -588,6 +588,6 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig-comments{max-height:104px;overflow-y:auto;overflow-wrap:anywhere}
 @media(max-width:640px){.ig-row{grid-template-columns:minmax(0,420px);justify-content:center}}
 .ig-row .ig-item{min-width:0}
-.case .post-stats{display:grid;grid-template-columns:1fr 1fr;margin:0 0 10px;padding:10px 8px;border-radius:16px;text-align:center}
-.case .post-stats div{display:flex;flex-direction:column-reverse}
-.case .post-stats dd{font:400 30px/1.15 var(--serif);color:var(--pop)}.case .post-stats dt{font-size:12px}
+.case .post-stats{display:flex;justify-content:center;gap:28px;margin:12px 0 4px}
+.case .post-stats div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:6px}
+.case .post-stats dd{font:400 24px/1.2 var(--serif);color:var(--pop)}.case .post-stats dt{font-size:12px;opacity:.7}
