@@ -490,11 +490,25 @@ $$('.ig').forEach(post => {
     }
     say(ok ? 'Link copied!' : url, ok ? 2000 : 0);
   };
-  q('.swipe')?.addEventListener('dblclick', e => {
-    if (!e.target.closest('.track')) return;
+  q('.swipe, .reel')?.addEventListener('dblclick', e => {
+    if (!e.target.closest('.track, video')) return;
     like(true);
-    floater(q('.swipe'), 'big-heart', heart, [{ scale: 0, opacity: 0 }, { scale: 1.15, opacity: 1, offset: .25 }, { scale: 1, opacity: 1, offset: .7 }, { scale: 1, opacity: 0, translate: '0 -60px' }], 900);
+    floater(q('.swipe, .reel'), 'big-heart', heart, [{ scale: 0, opacity: 0 }, { scale: 1.15, opacity: 1, offset: .25 }, { scale: 1, opacity: 1, offset: .7 }, { scale: 1, opacity: 0, translate: '0 -60px' }], 900);
   });
+  // videos: tap to play or pause, one at a time, paused once out of sight
+  const reel = q('.reel');
+  if (reel) {
+    const v = reel.querySelector('video'), bar = reel.querySelector('.seek'), mute = reel.querySelector('.sound');
+    const flip = () => { if (v.paused) v.play().catch(() => {}); else v.pause(); };
+    v.onclick = flip;
+    reel.querySelector('.play').onclick = flip;
+    mute.onclick = () => { v.muted = !v.muted; reel.classList.toggle('muted', v.muted); mute.setAttribute('aria-label', v.muted ? 'Unmute' : 'Mute'); };
+    v.onplay = () => { document.querySelectorAll('.reel video').forEach(o => { if (o !== v) o.pause(); }); reel.classList.add('on'); };
+    v.onpause = () => reel.classList.remove('on');
+    v.ontimeupdate = () => bar.firstElementChild.style.width = `${v.currentTime / v.duration * 100 || 0}%`;
+    bar.onclick = e => { const r = bar.getBoundingClientRect(); if (v.duration) v.currentTime = (e.clientX - r.left) / r.width * v.duration; };
+    new IntersectionObserver(([x]) => { if (!x.isIntersecting) v.pause(); }, { threshold: .25 }).observe(reel);
+  }
   // page dots under the slides, five at most, smaller toward the edges
   const track = q('.track');
   if (track) {

@@ -591,3 +591,17 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .case .post-stats{display:flex;justify-content:center;gap:28px;margin:12px 0 4px}
 .case .post-stats div{display:flex;flex-direction:row-reverse;align-items:baseline;gap:6px}
 .case .post-stats dd{font:400 24px/1.2 var(--serif);color:var(--pop)}.case .post-stats dt{font-size:12px;opacity:.7}
+/* three videos in a row at text width */
+.vid-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:start;margin:16px 0 28px}
+.vid-row .ig-item{min-width:0}.vid-row .ig{width:100%;margin:0;container-type:inline-size}
+.reel{position:relative;aspect-ratio:9/16;background:#000}.reel video{display:block;width:100%;height:100%;object-fit:cover;cursor:pointer}
+.reel button{position:absolute;border:0;border-radius:50%;display:grid;place-items:center;background:#121212a6;color:#fff;cursor:pointer;padding:0}
+.reel button svg{width:55%;height:55%;fill:currentColor;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.reel .play{left:50%;top:50%;translate:-50% -50%;width:56px;height:56px}.reel.on .play{opacity:0;pointer-events:none}.reel.on .play:focus-visible{opacity:1}
+.reel .sound{right:10px;bottom:14px;width:30px;height:30px}.reel .sound .waves,.reel .sound .cross{fill:none}.reel .sound .cross,.reel.muted .sound .waves{display:none}.reel.muted .sound .cross{display:block}
+.reel .seek{position:absolute;left:0;right:0;bottom:0;height:8px;padding-top:4px;background:#ffffff40;background-clip:content-box;cursor:pointer}.reel .seek i{display:block;width:0;height:4px;background:#fff}
+.vid-row .post-stats{gap:12px}.vid-row .post-stats dd{font-size:21px}.vid-row .post-stats div{gap:4px}.vid-row .post-stats dt{font-size:11px}
+@container (max-width:270px){.ig header{gap:6px;padding:8px}.case .ig header img{width:28px;height:28px}.ig header b{font-size:12px;min-width:0}.ig header .ig-open{padding:5px 7px;font-size:10px}.ig-bar .ig-note{font-size:10px}}
+@media(max-width:760px){.vid-row{grid-template-columns:minmax(0,340px);justify-content:center}}
+
+.vid-row .ig-cap{box-sizing:border-box;min-height:calc(2lh + 14px)}
