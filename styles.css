@@ -492,3 +492,12 @@ article:hover .more,article:focus-within .more{opacity:1}
 .here{position:absolute;left:10px;bottom:6px;font:600 17px Caveat,cursive;color:#4f7a57;pointer-events:none}.wall .here{display:none}
 .case .nflplus{width:auto;height:30px;margin:4px auto;border-radius:0}
 .case .board-kit .b-logo{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
+.case .board-kit .b-logo{max-width:200px}
+#nf-learned~p+p{margin-top:1.6em}
+/* previous / next case study */
+.pager{position:static;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0;margin-top:48px;background:none}
+.pager>*{display:flex;flex-direction:column;gap:4px;padding:18px 20px;border-radius:20px;text-decoration:none;color:var(--ink);transition:translate .2s}
+.pager .pg-next{grid-column:2;grid-row:1;text-align:right;align-items:flex-end}.pager .pg-prev{grid-column:1;grid-row:1}
+.pager a:hover{translate:0 -4px}.pager small{font-weight:600;opacity:.65}.pager b{font:400 24px/1.1 InstSerif,serif}.pager span{font-size:14px}
+@media(max-width:600px){.pager{grid-template-columns:1fr}.pager .pg-next,.pager .pg-prev{grid-column:1;grid-row:auto}}
+.pager{align-items:stretch}

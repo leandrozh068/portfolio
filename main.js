@@ -65,6 +65,29 @@ jobs.forEach((j, i) => {
   if (i === jobs.length - 1) b.click();
 });
 
+// Previous / next case study, in home page order. A card links once its page exists.
+const studies = [
+  ['tritons', '23 programs, one feed', 'Social content for UC San Diego Athletics.'],
+  ['nfl-flag', 'A countdown built to click', 'Event banners for the NFL Flag Championships.'],
+  ['match-day', 'Match day on one page', 'A reusable web template for the United Soccer League.'],
+  ['lock-screen', 'Scores on your lock screen', 'A live activity concept for scores and kickoff times.'],
+  ['nfl-cms', 'Promo pages, kept in shape', 'Web and CMS updates on NFL.com.'],
+  ['ucen', 'Less digging, more finding', 'A web redesign for UC San Diego University Centers.']
+];
+$$('.pager').forEach(nav => {
+  const at = studies.findIndex(s => s[0] === nav.dataset.for);
+  [[-1, 'pg-prev', '← Previous'], [1, 'pg-next', 'Next →']].forEach(([step, cls, word]) => {
+    const s = studies[at + step];
+    if (!s) return;
+    const [id, title, desc] = s, ready = !!document.getElementById(id);
+    const card = document.createElement(ready ? 'a' : 'div');
+    card.className = `glass ${cls}`;
+    if (ready) card.href = '#' + id;
+    card.innerHTML = `<small>${word}${ready ? '' : ' · coming soon'}</small><b>${title}</b><span>${desc}</span>`;
+    nav.append(card);
+  });
+});
+
 // Tabs
 const pages = $$('.page');
 let route = location.hash.slice(1);
