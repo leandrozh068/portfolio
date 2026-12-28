@@ -345,6 +345,20 @@ html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),
 #ink{--grid:#4f7a5722;--grid-bold:#7558c940;background-image:linear-gradient(var(--grid-bold) 1px,transparent 1px),linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 [data-mode=dark] #ink{--grid:#f8f1e114;--grid-bold:#f8f1e128}
 .moonface{rotate:-90deg}
-/* paper grain so the background isn't flat */
-body:after{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;opacity:.32;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .27 0 0 0 0 .16 0 0 0 1.4 -.45'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)'/%3E%3C/svg%3E")}
-[data-mode=dark] body:after{opacity:.14;filter:invert(1)}
+/* glass: soft light behind, frosted see-through surfaces on top */
+body:after{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:
+radial-gradient(38vw 38vw at 8% 18%,#9d86f066,transparent 70%),
+radial-gradient(34vw 34vw at 94% 32%,#62b98a59,transparent 70%),
+radial-gradient(40vw 40vw at 22% 88%,#62b98a47,transparent 70%),
+radial-gradient(36vw 36vw at 82% 84%,#9d86f052,transparent 70%),
+radial-gradient(24vw 24vw at 55% 58%,#ff7a5c26,transparent 70%)}
+[data-mode=dark] body:after{opacity:.55}
+body .cards article,body .certs div,body .writing,body .glass,body #ink,body .btn:not(.solid){
+background-color:#ffffff59;border:1px solid #ffffffd9;
+-webkit-backdrop-filter:blur(22px) saturate(1.7);backdrop-filter:blur(22px) saturate(1.7);
+box-shadow:inset 0 1px 0 #fff,0 12px 36px #2a2a4a1a}
+body .certs div{background-image:linear-gradient(160deg,#ffffff8c,#ffffff1a)}
+body #ink{border:1px solid #ffffffd9}
+[data-mode=dark] body .cards article,[data-mode=dark] body .certs div,[data-mode=dark] body .writing,[data-mode=dark] body .glass,[data-mode=dark] body #ink,[data-mode=dark] body .btn:not(.solid){
+background-color:#ffffff0f;border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffffff26,0 14px 40px #0006}
+[data-mode=dark] body .certs div{background-image:linear-gradient(160deg,#ffffff14,#ffffff05)}
