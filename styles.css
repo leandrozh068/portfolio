@@ -436,24 +436,16 @@ body.study{overflow-x:clip;overflow-y:visible}
 .case .phones{gap:40px}.case .phones img{width:min(300px,100%)}
 @media(max-width:700px){.case .phones{gap:12px}}
 /* inspiration board: two thumbnails beside the portrait post, edges on the column */
-.inspo{display:grid;grid-template-columns:395fr 365fr;gap:12px}
-.case .inspo img{width:100%;height:100%;object-fit:cover}
-.case .inspo img:nth-child(3){grid-column:2;grid-row:1/span 2}
-@media(max-width:700px){.inspo{grid-template-columns:1fr}.case .inspo img{height:auto}.case .inspo img:nth-child(3){grid-column:auto;grid-row:auto}}
-/* brand kit board */
-.bkit{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:18px 0}
-.bkit .k{position:relative;display:flex;flex-direction:column;border-radius:12px;overflow:hidden;background:#fff;color:#14141c}
-.bkit .k3{grid-column:span 3}.bkit .k6{grid-column:span 6}.bkit .k2{grid-column:span 2}
-.bkit .navy{background:#25255b;color:#fff}.bkit .orange{background:#f37023;color:#fff}
-.bkit .art{flex:1;display:grid;place-items:center;padding:16px;min-height:0}
-.bkit span{font-size:12px;padding:0 14px 12px}
-.case .bkit img{width:100%;max-height:230px;object-fit:contain;border-radius:0}
-.case .bkit .navy.k3 img{width:auto;max-width:100%}
-.bkit .fill{background:#25255b;color:#fff}.bkit .fill .art{padding:0 0 10px;display:block;height:190px;flex:none}.case .bkit .fill img{width:100%;height:100%;object-fit:cover}
-.bkit .pal .art{grid-template-columns:repeat(3,1fr);grid-auto-rows:1fr;gap:8px;min-height:200px;place-items:stretch}
-.bkit i{display:flex;align-items:flex-end;border-radius:8px;padding:8px;border:1px solid #0001}
-.bkit i b{font:600 10px/1 ui-monospace,monospace;font-style:normal;background:#fffd;color:#14141c;border-radius:4px;padding:3px 4px}
-@media(max-width:700px){.bkit .k3,.bkit .k2{grid-column:span 6}}
+/* brand kit board: one box */
+.board-kit{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:28px;padding:28px 28px 0;border-radius:18px;background:#25255b;overflow:hidden}
+.case .board-kit img{width:100%;height:auto;border-radius:0}
+.case .board-kit .b-logo{max-width:300px;justify-self:center}
+.b-pal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;justify-items:center}
+.b-pal i{width:min(84px,100%);aspect-ratio:1;border-radius:50%;border:2px solid #ffffff59}
+.board-kit .b-rib{grid-column:1/-1}
+.b-str{grid-column:1/-1;height:130px;margin:0 -28px;background:url(assets/nfl-flag/kit-stripes.webp) center/cover}
+@media(max-width:700px){.board-kit{grid-template-columns:1fr;gap:20px;padding:20px 20px 0}.b-str{margin:0 -20px;height:100px}}
+.nflplus{display:block;height:28px;width:auto}[data-mode=dark] .nflplus{filter:invert(1) hue-rotate(180deg)}
 
 /* latest log */
 .log{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:8px auto 0;padding:9px 18px;border-radius:999px;font-size:14px;rotate:-1deg}
@@ -498,3 +490,5 @@ article:hover .more,article:focus-within .more{opacity:1}
 @media(prefers-reduced-motion:reduce){#home .cards article,.log i{animation:none}}
 @media(max-width:800px) and (hover:hover){.more{height:260px}}
 .here{position:absolute;left:10px;bottom:6px;font:600 17px Caveat,cursive;color:#4f7a57;pointer-events:none}.wall .here{display:none}
+.case .nflplus{width:auto;height:30px;margin:4px auto;border-radius:0}
+.case .board-kit .b-logo{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
