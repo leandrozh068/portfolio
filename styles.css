@@ -476,16 +476,20 @@ body.study{overflow-x:clip;overflow-y:visible}
 article:hover .more,article:focus-within .more{opacity:1}
 @media(hover:none){.more{position:static;height:auto;opacity:1;background:none;color:inherit;padding:8px 8px 0;font-size:14px}}
 @media(max-width:800px){#home .cards{gap:36px}#home .cards article{margin-top:0!important}}
-/* fan wall */
-.sign{padding:20px;border-radius:24px;max-width:560px;margin:18px auto 36px;text-align:center}
-.pass-card{background:#fffaf0;color:#1f2420;border-radius:16px;border-top:14px solid var(--pop);padding:12px;margin:0;text-align:center}
-.pass-card b,.pass-card figcaption{display:block;font:600 24px Caveat,cursive}
-.pass-card small{letter-spacing:.2em;font-size:11px}.pass-card img{width:100%;display:block}
-#sig{display:block;width:100%;height:auto;border:2px dashed #4f7a57;border-radius:12px;touch-action:none;cursor:crosshair;margin-top:6px}
-.sign-row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:14px}.sign .btn{cursor:pointer;font:600 14px InstSans,sans-serif;padding:9px 16px}
+/* fan trading cards */
+.sign{margin:18px auto 40px;text-align:center}
+.tcard{width:min(290px,100%);margin:0 auto;padding:12px;border-radius:18px;background:linear-gradient(145deg,#4f7a57,#9a86d3 55%,#d5e5cf);color:#1f2420;box-shadow:0 14px 34px #2a2a4a2e;text-align:center}
+.tc-top{display:flex;justify-content:space-between;color:#fff;font:400 15px/1 Anton,Impact;letter-spacing:.08em;padding:2px 4px 10px}
+.tcard .art{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:radial-gradient(circle at 50% 35%,#fffaf0,#e3dbf7)}
+.avatar{position:absolute;left:10%;bottom:0;width:80%;fill:#4f7a5755}
+.tcard canvas,.tcard .art img{position:absolute;left:0;bottom:0;width:100%;aspect-ratio:520/220;display:block}
+.tcard canvas{touch-action:none;cursor:crosshair;border-top:2px dashed #4f7a57;background:#fffaf066}
+.tcard input,.tc-name{display:block;width:100%;margin-top:10px;padding:6px;border:0;border-radius:8px;background:#fffaf0;color:#1f2420;font:400 19px/1.3 Anton,Impact;text-align:center;text-transform:uppercase;letter-spacing:.03em}
+.sign-row{display:flex;flex-wrap:wrap;justify-content:center;margin-top:18px}.sign .btn{cursor:pointer;font:600 14px InstSans,sans-serif;padding:9px 16px}
 .sign .btn:not(.solid){color:var(--ink)}.sign .solid{color:var(--bg)}.note{font-size:12px;opacity:.7}
-.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px}
-.wall figure:nth-child(odd){rotate:-2deg}.wall figure:nth-child(even){rotate:1.5deg}
+.binder-h{text-align:center;margin-bottom:16px}
+.wall{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:22px}
+.wall .tcard:nth-child(odd){rotate:-2deg}.wall .tcard:nth-child(even){rotate:1.5deg}
 /* roaming ball */
 #ball{position:fixed;left:0;bottom:10px;z-index:19;width:40px;height:40px;padding:0;border:0;background:none;cursor:pointer}
 #ball span,#ball svg{display:block;width:40px;height:40px}
@@ -493,3 +497,4 @@ article:hover .more,article:focus-within .more{opacity:1}
 @media(max-width:800px){#ball{bottom:86px}}
 @media(prefers-reduced-motion:reduce){#home .cards article,.log i{animation:none}}
 @media(max-width:800px) and (hover:hover){.more{height:260px}}
+.here{position:absolute;left:10px;bottom:6px;font:600 17px Caveat,cursive;color:#4f7a57;pointer-events:none}.wall .here{display:none}

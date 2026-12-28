@@ -11,7 +11,7 @@
 <script>try{if(localStorage.getItem('lz-mode')==='dark')document.documentElement.dataset.mode='dark'}catch{}</script>
 </head>
 <body>
-<div class="dock"><a class="up glass" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><nav class="side glass" aria-label="Main"><div class="links"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><span>About</span></a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Play</span></a><a href="#guests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l4-1L19 8l-3-3L5 16zM13 20h7"/></svg><span>Guests</span></a></div></nav>
+<div class="dock"><a class="up glass" href="#home" aria-label="Back to home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7"/></svg></a><nav class="side glass" aria-label="Main"><div class="links"><a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7v9h-6v-6H9v6H3z"/></svg><span>Home</span></a><a href="#about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-9 15-9 16 0"/></svg><span>About</span></a><a href="#play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M6 6l12 12M18 6L6 18"/></svg><span>Play</span></a><a href="#guests"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM9 16h6M12 7a2.5 2.5 0 1 0 .1 0"/></svg><span>Cards</span></a></div></nav>
 <button id="theme" class="glass" type="button" aria-label="Switch to dark mode">
   <svg class="moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
@@ -104,14 +104,19 @@
 
 
 </section>
-<section class="page wrap" id="guests" aria-label="Guest book">
-  <h2>The fan wall</h2>
-  <p class="hand">sign in like you were here for the game</p>
-  <form class="sign glass" id="sign">
-    <div class="pass-card" id="draft"><small>FAN PASS</small><b id="gname"></b><canvas id="sig" width="520" height="220" aria-label="Signature box: drag to sign"></canvas></div>
-    <p class="sign-row"><button type="button" class="btn" id="reroll">New name</button><button type="button" class="btn" id="wipe">Clear signature</button><button class="btn solid" id="add">Add to the wall</button></p>
-    <p class="note" id="signmsg" role="status">Preview: passes are saved on this device only.</p>
+<section class="page wrap" id="guests" aria-label="Fan cards">
+  <h2>Sign your rookie card</h2>
+  <p class="hand">join the roster. autograph it like a pro.</p>
+  <form class="sign" id="sign">
+    <div class="tcard">
+      <p class="tc-top"><span>ROOKIE</span><span id="gno">No. 001</span></p>
+      <div class="art"><svg class="avatar" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="36" r="20"/><path d="M14 100c2-50 70-50 72 0z"/></svg><canvas id="sig" width="520" height="220" aria-label="Autograph area: drag to sign"></canvas><span class="here" aria-hidden="true">sign here ✎</span></div>
+      <input id="gname" maxlength="22" autocomplete="off" aria-label="Name on your card" placeholder="Your name">
+    </div>
+    <p class="sign-row"><button type="button" class="btn" id="reroll">Random name</button><button type="button" class="btn" id="wipe">Clear autograph</button><button class="btn solid" id="add">Add to the binder</button></p>
+    <p class="note" id="signmsg" role="status">Preview: cards are saved on this device only.</p>
   </form>
+  <h3 class="binder-h">The binder</h3>
   <div class="wall" id="wall"></div>
 </section>
 </main>

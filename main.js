@@ -233,10 +233,10 @@ addEventListener('hashchange', spy);
 addEventListener('click', () => requestAnimationFrame(spy));
 spy();
 
-// Fan wall: generated name plus signature. Saved in this browser until there is a server.
+// Fan cards: a name (typed or generated) plus an autograph. Saved in this browser until there is a server.
 const sig = $('#sig'), sc = sig.getContext('2d'), gname = $('#gname'), wall = $('#wall');
 const pick = a => a[Math.floor(Math.random() * a.length)];
-const reroll = () => gname.textContent = `${pick(['Clutch', 'Courtside', 'Rookie', 'Overtime', 'Buzzer', 'Matchday', 'Bleacher', 'Golden'])} ${pick(['Falcon', 'Otter', 'Panda', 'Comet', 'Fox', 'Triton', 'Tiger', 'Koala'])} #${1 + Math.floor(Math.random() * 99)}`;
+const reroll = () => gname.value = `${pick(['Clutch', 'Courtside', 'Rookie', 'Overtime', 'Buzzer', 'Matchday', 'Bleacher', 'Golden'])} ${pick(['Falcon', 'Otter', 'Panda', 'Comet', 'Fox', 'Triton', 'Tiger', 'Koala'])}`;
 let pen2 = null, signed = false;
 const at = e => { const r = sig.getBoundingClientRect(); return [(e.clientX - r.left) * sig.width / r.width, (e.clientY - r.top) * sig.height / r.height]; };
 const clearSig = () => { sc.clearRect(0, 0, sig.width, sig.height); signed = false; };
@@ -251,11 +251,15 @@ sig.onpointermove = e => {
 sig.onpointerup = sig.onpointercancel = () => pen2 = null;
 let fans = [];
 try { fans = JSON.parse(localStorage.getItem('lz-fans')) || []; } catch {}
+const num = n => `No. ${String(n).padStart(3, '0')}`;
 const paint = () => {
-  wall.replaceChildren(...fans.map(f => {
-    const d = document.createElement('figure'), img = new Image(), c = document.createElement('figcaption');
-    d.className = 'pass-card'; img.src = f.sig; img.alt = `Signature of ${f.name}`; c.textContent = f.name;
-    d.append(img, c);
+  $('#gno').textContent = num(fans.length + 1);
+  wall.replaceChildren(...fans.map((f, i) => {
+    const d = $('.tcard').cloneNode(true), img = new Image(), nm = document.createElement('p');
+    img.src = f.sig; img.alt = `Autograph of ${f.name}`; nm.textContent = f.name; nm.className = 'tc-name';
+    d.querySelector('canvas').replaceWith(img);
+    d.querySelector('input').replaceWith(nm);
+    const no = d.querySelector('#gno'); no.removeAttribute('id'); no.textContent = num(f.no || fans.length - i);
     return d;
   }));
 };
@@ -264,10 +268,12 @@ $('#wipe').onclick = clearSig;
 $('#sign').onsubmit = e => {
   e.preventDefault();
   if (!signed) { $('#signmsg').textContent = 'Sign the card first.'; return; }
-  fans = [{ name: gname.textContent, sig: sig.toDataURL() }, ...fans].slice(0, 24);
+  const name = gname.value.trim();
+  if (!name) { $('#signmsg').textContent = 'Add a name first.'; return; }
+  fans = [{ name, sig: sig.toDataURL(), no: (fans[0]?.no || fans.length) + 1 }, ...fans].slice(0, 24);
   try { localStorage.setItem('lz-fans', JSON.stringify(fans)); } catch {}
-  $('#signmsg').textContent = "You're on the wall (saved on this device only).";
-  paint(); clearSig(); reroll();
+  $('#signmsg').textContent = "Your card is in the binder (saved on this device only).";
+  paint(); clearSig(); gname.value = '';
 };
 reroll(); paint();
 
