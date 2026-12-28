@@ -308,3 +308,15 @@ const roll = now => {
   requestAnimationFrame(roll);
 };
 if (!calm) requestAnimationFrame(roll); else ball.style.translate = '24px 0';
+
+// Wide screens: the fixed contents list rides up with the page so it never crosses into the footer.
+const keepClear = () => {
+  const toc = $('.case.on .toc');
+  if (!toc) return;
+  toc.style.translate = '';
+  if (getComputedStyle(toc).position !== 'fixed') return;
+  const over = toc.getBoundingClientRect().bottom + 24 - $('footer.foot').getBoundingClientRect().top;
+  if (over > 0) toc.style.translate = `0 ${-over}px`;
+};
+addEventListener('scroll', keepClear, { passive: true });
+addEventListener('resize', keepClear);
