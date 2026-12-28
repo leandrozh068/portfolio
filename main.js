@@ -369,22 +369,43 @@ $$('[data-count]').forEach(el => {
   }).observe(el);
 });
 
-// Swipeable carousels
+// Swipeable carousels: touch scrolls natively, a mouse can drag, arrows sit on the picture.
 $$('.swipe').forEach(box => {
-  const track = box.querySelector('.track'), label = box.querySelector('.ctrl span'), total = track.children.length;
+  const track = box.querySelector('.track'), count = box.querySelector('.count'), total = track.children.length;
+  const prev = box.querySelector('.prev'), next = box.querySelector('.next');
   const at = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
-  track.onscroll = () => label.textContent = `${at() + 1} / ${total}`;
-  box.querySelectorAll('[data-step]').forEach(b => b.onclick = () =>
-    track.scrollTo({ left: ((at() + +b.dataset.step + total) % total) * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }));
+  const go = i => track.scrollTo({ left: Math.max(0, Math.min(total - 1, i)) * track.clientWidth, behavior: calm ? 'auto' : 'smooth' });
+  track.onscroll = () => { const i = at(); count.textContent = `${i + 1}/${total}`; prev.hidden = i === 0; next.hidden = i === total - 1; };
+  prev.onclick = () => go(at() - 1);
+  next.onclick = () => go(at() + 1);
+  track.onkeydown = e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); go(at() + d); } };
+  let from = null;
+  track.onpointerdown = e => {
+    if (e.pointerType !== 'mouse' || e.button) return;
+    e.preventDefault();
+    from = { x: e.clientX, left: track.scrollLeft, i: at() };
+    track.setPointerCapture(e.pointerId);
+    track.classList.add('dragging');
+  };
+  track.onpointermove = e => { if (from) track.scrollLeft = from.left + from.x - e.clientX; };
+  track.onpointerup = track.onpointercancel = e => {
+    if (!from) return;
+    const moved = from.x - e.clientX;
+    track.classList.remove('dragging');
+    go(from.i + (Math.abs(moved) > 40 ? Math.sign(moved) : 0));
+    from = null;
+  };
 });
 
 // Post frames: likes, comments and reposts are a demo that stays on this page. Share uses the real post link.
 $$('.ig').forEach(post => {
   const q = s => post.querySelector(s), note = q('.ig-note'), form = q('.ig-form'), input = form.querySelector('input');
-  const say = t => { note.textContent = t; };
+  let fade;
+  const say = (t, ms) => { note.textContent = t; clearTimeout(fade); if (ms) fade = setTimeout(() => note.textContent = '', ms); };
   const toggle = (b, on = b.getAttribute('aria-pressed') !== 'true') => b.setAttribute('aria-pressed', on);
   q('.like').onclick = () => toggle(q('.like'));
-  q('.again').onclick = () => { toggle(q('.again')); say(q('.again').getAttribute('aria-pressed') === 'true' ? 'Reposted (demo)' : ''); };
+  q('.again').onclick = () => toggle(q('.again'));
+  q('.cap-more')?.addEventListener('click', e => { q('.rest').hidden = false; e.target.remove(); });
   q('.talk').onclick = () => { form.hidden = !form.hidden; q('.talk').setAttribute('aria-expanded', !form.hidden); if (!form.hidden) input.focus(); };
   form.onsubmit = e => {
     e.preventDefault();
@@ -393,14 +414,19 @@ $$('.ig').forEach(post => {
     const li = document.createElement('li'), who = document.createElement('b');
     who.textContent = 'you '; li.append(who, text);
     q('.ig-comments').append(li); input.value = '';
-    say('Only you can see this');
+    say('Only you can see this', 2500);
   };
   q('.send').onclick = async () => {
     const url = post.dataset.url;
-    try {
-      if (navigator.share) await navigator.share({ url });
-      else { await navigator.clipboard.writeText(url); say('Link copied'); }
-    } catch (e) { if (e.name !== 'AbortError') say(url); }
+    let ok = true;
+    try { await navigator.clipboard.writeText(url); }
+    catch {
+      // older route, for places that block the clipboard API
+      const t = document.createElement('textarea');
+      t.value = url; document.body.append(t); t.select();
+      ok = document.execCommand('copy'); t.remove();
+    }
+    say(ok ? 'Link copied!' : url, ok ? 2000 : 0);
   };
   q('.swipe')?.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG') toggle(q('.like'), true); });
 });
