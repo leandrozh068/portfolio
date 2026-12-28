@@ -475,6 +475,7 @@ $$('.ig').forEach(post => {
     const li = document.createElement('li'), who = document.createElement('b');
     who.textContent = 'you '; li.append(who, text);
     q('.ig-comments').append(li); input.value = '';
+    q('.ig-comments').scrollTop = q('.ig-comments').scrollHeight;
   };
   q('.send').onclick = async () => {
     move(q('.send svg'), [{ rotate: '0deg' }, { rotate: '-18deg' }, { rotate: '12deg' }, { rotate: '0deg' }], 350);

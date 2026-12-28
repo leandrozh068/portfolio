@@ -552,8 +552,8 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig-form{display:flex;border-top:1px solid #8883}.ig-form[hidden]{display:none}
 .ig-form input{flex:1;min-width:0;border:0;background:none;color:var(--ink);padding:12px 14px;font:13px InstSans,sans-serif}
 .ig-form button{border:0;background:none;color:var(--pop);font-weight:700;padding:0 14px;cursor:pointer}
-.ig-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ig-pair .ig{margin:0}
-@media(max-width:600px){.ig-pair{grid-template-columns:1fr}}
+
+
 @media(prefers-reduced-motion:reduce){.ig-bar .like svg{animation:none!important}}
 .ig-bar button[aria-pressed],.ig-bar button[aria-expanded]{background:none!important;border:0}.ig-bar .like[aria-pressed=true]{color:#ed3b55!important}.ig-bar .again[aria-pressed=true]{color:#1f9d55!important}
 .ig header .ig-open{flex:none;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:700;text-decoration:none;color:#fff;background:linear-gradient(45deg,#f9a23b,#e1306c 45%,#c13584 65%,#5b51d8);text-shadow:0 1px 2px #0006}
@@ -578,4 +578,11 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig .ig-form input{box-sizing:border-box;height:36px;padding:0 16px;border:1px solid #8886;border-radius:999px}
 .ig .ig-form input:focus,.ig .ig-form input:focus-visible{outline:0;border-color:var(--ink)}
 .ig .ig-form button{box-sizing:border-box;width:36px;height:36px;margin:0;align-self:center;border:0}
-#tr-cars~.ig{width:min(379px,100%)}@media(max-width:600px){#tr-cars~.ig{width:min(420px,100%)}}
+/* three posts in one row, wider than the text column; each grows on its own */
+.ig-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start;margin:16px 0 28px;--w:min(1020px,calc(100vw - 48px));width:var(--w);margin-left:calc(50% - var(--w)/2)}
+@media(min-width:1180px){.ig-row{--w:min(1020px,calc(100vw - 400px))}}
+.ig-row .ig{width:100%;margin:0;container-type:inline-size}
+.case .ig-row .swipe .track img{aspect-ratio:4/5;height:auto;object-fit:contain;background:#fff}
+@container (max-width:320px){.ig header{gap:8px;padding:9px 10px}.ig header .ig-open{padding:6px 8px;font-size:11px}}
+.ig-comments{max-height:104px;overflow-y:auto;overflow-wrap:anywhere}
+@media(max-width:899px){.ig-row{grid-template-columns:minmax(0,420px);justify-content:center}}
