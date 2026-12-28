@@ -403,8 +403,34 @@ $$('.ig').forEach(post => {
   let fade;
   const say = (t, ms) => { note.textContent = t; clearTimeout(fade); if (ms) fade = setTimeout(() => note.textContent = '', ms); };
   const toggle = (b, on = b.getAttribute('aria-pressed') !== 'true') => b.setAttribute('aria-pressed', on);
-  q('.like').onclick = () => toggle(q('.like'));
-  q('.again').onclick = () => toggle(q('.again'));
+  // motion modelled on the app: the heart jumps up and drops back, the arrows swing upright, the plane flies off
+  const move = (el, frames, ms) => { if (!calm) el.animate(frames, { duration: ms, easing: 'ease-out' }); };
+  const floater = (host, cls, html, frames, ms) => {
+    if (calm) return;
+    const f = document.createElement('span');
+    f.className = cls; f.setAttribute('aria-hidden', 'true'); f.innerHTML = html; host.append(f);
+    f.animate(frames, { duration: ms, easing: 'cubic-bezier(.3,.7,.4,1)', fill: 'forwards' }).onfinish = () => f.remove();
+  };
+  const heart = '<svg viewBox="0 0 24 24"><path d="M12 20.5C5 15.5 3 12 3 8.8 3 6 5.1 4 7.6 4c1.900 0 3.400 1 4.400 2.600C13 5 14.500 4 16.400 4 18.900 4 21 6 21 8.800c0 3.200-2 6.700-9 11.700z"/></svg>';
+  const like = on => {
+    const b = q('.like'), was = b.getAttribute('aria-pressed') === 'true';
+    toggle(b, on);
+    if (!on || was) return;
+    move(b.firstElementChild, [{ scale: 1 }, { scale: .6, offset: .2 }, { scale: .6, offset: .65 }, { scale: 1.2, offset: .85 }, { scale: 1 }], 650);
+    floater(b, 'pop-heart', heart, [{ translate: '0 0', scale: .6, opacity: 0 }, { translate: '0 -34px', scale: 1.35, opacity: 1, offset: .4 }, { translate: '0 -30px', scale: 1.25, opacity: 1, offset: .6 }, { translate: '0 0', scale: 1, opacity: 1 }], 600);
+  };
+  q('.like').onclick = () => like(q('.like').getAttribute('aria-pressed') !== 'true');
+  q('.again').onclick = () => {
+    const b = q('.again');
+    toggle(b);
+    const on = b.getAttribute('aria-pressed') === 'true';
+    post.querySelector('.thought')?.remove();
+    move(b.querySelector('.spin'), [{ rotate: on ? '-90deg' : '90deg' }, { rotate: '0deg' }], 320);
+    if (!on) return;
+    move(b.querySelector('.tick'), [{ scale: 0 }, { scale: 0, offset: .3 }, { scale: 1.4, offset: .75 }, { scale: 1 }], 420);
+    floater(q('.ig-bar'), 'thought', '<em>thought…</em><i></i><u>⇄</u>', [{ scale: 0, opacity: 0 }, { scale: 1.12, opacity: 1, offset: .12 }, { scale: 1, opacity: 1, offset: .18 }, { scale: 1, opacity: 1, offset: .86 }, { scale: .3, opacity: 0 }], 2200);
+  };
+  q('.save').onclick = () => { toggle(q('.save')); move(q('.save'), [{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }], 300); };
   q('.cap-more')?.addEventListener('click', e => { q('.rest').hidden = false; e.target.remove(); });
   q('.talk').onclick = () => { form.hidden = !form.hidden; q('.talk').setAttribute('aria-expanded', !form.hidden); if (!form.hidden) input.focus(); };
   form.onsubmit = e => {
@@ -417,6 +443,7 @@ $$('.ig').forEach(post => {
     say('Only you can see this', 2500);
   };
   q('.send').onclick = async () => {
+    move(q('.send svg'), [{ translate: '0 0', scale: 1, opacity: 1 }, { translate: '-3px 3px', scale: .85, offset: .18 }, { translate: '26px -26px', scale: .7, opacity: 0, offset: .5 }, { translate: '-16px 16px', opacity: 0, offset: .55 }, { translate: '0 0', scale: 1, opacity: 1 }], 750);
     const url = post.dataset.url;
     let ok = true;
     try { await navigator.clipboard.writeText(url); }
@@ -428,5 +455,24 @@ $$('.ig').forEach(post => {
     }
     say(ok ? 'Link copied!' : url, ok ? 2000 : 0);
   };
-  q('.swipe')?.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG') toggle(q('.like'), true); });
+  q('.swipe')?.addEventListener('dblclick', e => {
+    if (!e.target.closest('.track')) return;
+    like(true);
+    floater(q('.swipe'), 'big-heart', heart, [{ scale: 0, opacity: 0 }, { scale: 1.15, opacity: 1, offset: .25 }, { scale: 1, opacity: 1, offset: .7 }, { scale: 1, opacity: 0, translate: '0 -60px' }], 900);
+  });
+  // page dots under the slides, five at most, smaller toward the edges
+  const track = q('.track');
+  if (track) {
+    const dots = q('.ig-dots'), total = track.children.length;
+    for (let i = 0; i < total; i++) dots.append(document.createElement('i'));
+    const paint = () => {
+      const at = Math.round(track.scrollLeft / (track.clientWidth || 1)), first = Math.max(0, Math.min(total - 5, at - 2));
+      [...dots.children].forEach((d, i) => {
+        const shown = i >= first && i < first + 5, edge = (i === first && first > 0) || (i === first + 4 && first + 5 < total);
+        d.hidden = !shown; d.className = i === at ? 'on' : edge ? 'small' : '';
+      });
+    };
+    track.addEventListener('scroll', paint, { passive: true });
+    paint();
+  }
 });
