@@ -77,7 +77,7 @@ function show() {
 }
 let booted = false;
 function replay(el, name, go = true) {
-  el.classList.remove('squash', 'rise');
+  el.classList.remove('squash');
   if (!go) return;
   void el.offsetWidth;
   el.classList.add(name);
@@ -105,24 +105,19 @@ const swapMode = () => {
   try { localStorage.setItem('lz-mode', dark ? 'dark' : 'light'); } catch {}
   label();
 };
-// wash the page in the new colour, swap underneath, then fade back
-const wash = $('#wash'), orb = $('.orb');
-const flip = () => orb.classList.toggle('moon', root.dataset.mode === 'dark');
-flip();
+// sun leaves upward, moon drops in (and back), while the colours cross-fade
+const orb = $('.orb');
+const setSky = () => orb.classList.toggle('moon', root.dataset.mode === 'dark');
+setSky();
 requestAnimationFrame(() => requestAnimationFrame(() => orb.classList.add('ready')));
-let washing = false;
+let fadeTimer;
 themeBtn.onclick = () => {
-  if (calm) { swapMode(); return flip(); }
-  if (washing) return;
-  washing = true;
-  wash.style.background = root.dataset.mode === 'dark' ? '#f8f1e1' : '#171a17';
-  wash.classList.add('on');
-  setTimeout(() => {
-    swapMode();
-    wash.classList.remove('on');
-    setTimeout(flip, 250); // flip once the page is visible again
-    washing = false;
-  }, 420);
+  root.classList.add('fading');
+  void root.offsetWidth;
+  swapMode();
+  setSky();
+  clearTimeout(fadeTimer);
+  fadeTimer = setTimeout(() => root.classList.remove('fading'), 800);
 };
 label();
 
