@@ -522,3 +522,10 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .swatches i{display:block;width:30px;height:30px;border-radius:50%;border:2px solid var(--edge);box-shadow:0 2px 8px #0002;pointer-events:none}
 .swatches input:checked+i{outline:3px solid var(--ink);outline-offset:2px}.swatches input:focus-visible+i{outline:3px solid var(--pop);outline-offset:2px}
 .swatches input[type=color]{width:34px;height:34px;border:0;padding:0;background:none;cursor:pointer}
+/* athletics case study */
+.case .stats:has(>div:nth-child(2):last-child){grid-template-columns:1fr 1fr}.case .stats dd{font-variant-numeric:tabular-nums}
+.asof{font-size:12px;opacity:.6;text-align:center}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:12px 0 8px}.trio .slot{margin:0}.slot.four{aspect-ratio:4/5}
+.post{display:flex;flex-direction:column;gap:8px;text-align:center;font-size:13px;font-weight:600}.post a{color:var(--ink)}
+@media(max-width:600px){.trio{grid-template-columns:1fr 1fr}}
+@media(min-width:1180px) and (max-width:1330px){body .case .toc.glass{width:108px}.case .toc button{line-height:1.25;white-space:normal}}

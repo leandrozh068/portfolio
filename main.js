@@ -355,3 +355,20 @@ const keepClear = () => {
 };
 addEventListener('scroll', keepClear, { passive: true });
 addEventListener('resize', keepClear);
+
+// Campaign views count up to the last recorded figure when they scroll into view. Not a live feed.
+$$('[data-count]').forEach(el => {
+  if (calm) return;
+  const end = +el.dataset.count;
+  new IntersectionObserver(([hit], io) => {
+    if (!hit.isIntersecting) return;
+    io.disconnect();
+    const t0 = performance.now();
+    const step = t => {
+      const k = Math.max(0, Math.min(1, (t - t0) / 2200));
+      el.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US');
+      if (k < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  }, { threshold: .6 }).observe(el);
+});
