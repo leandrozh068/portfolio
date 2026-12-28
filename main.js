@@ -71,7 +71,7 @@ let route = location.hash.slice(1);
 function show() {
   const id = pages.some(p => p.id === route) ? route : 'home';
   pages.forEach(p => p.classList.toggle('on', p.id === id));
-  $$('.links a:not(.up)').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+  $$('.links a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   // case studies drop the hero and get a back arrow in the side nav
   document.body.classList.toggle('study', !!$('.case.on'));
   scrollTo({ top: 0, behavior: 'instant' });
