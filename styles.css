@@ -420,11 +420,13 @@ body.study{overflow-x:clip;overflow-y:visible}
 .case h4{font-size:18px;margin:30px 0 6px}.case .zoom{margin-top:14px;width:100%}
 .case .split{display:grid;grid-template-columns:1fr 260px;gap:24px;align-items:center}
 .bleed{margin:20px 0;overflow-x:auto;border-radius:12px}.bleed img{width:100%}
-@media(min-width:1180px){.case .bleed{margin-inline:-80px}}
 @media(max-width:700px){.bleed img{width:760px;max-width:none}.case .split{grid-template-columns:1fr}.case figure .bleed{margin-bottom:0}}
 .case img.cover{width:100%;margin:22px 0;border-radius:0}
-@media(min-width:1180px){.case img.cover{width:calc(100% + 120px);max-width:none;margin-inline:-60px}}
 .phones{display:grid;grid-template-columns:1fr 1fr;gap:24px;max-width:600px;margin-inline:auto;text-align:center}
 .phones figure{margin:8px 0}
-@media(min-width:1180px){.case figure.wide-shot{margin-inline:-80px}}
 .case figure.wide-shot img{width:100%}
+/* everything shares one column */
+.case figure{margin-inline:0}
+.case .phones{max-width:none;gap:0 40px;padding:24px 40px 8px;border-radius:16px;background:#8881}
+.case .phones img{width:min(300px,100%);margin-inline:auto}
+@media(max-width:700px){.case .phones{gap:0 12px;padding:14px 12px 4px}}
