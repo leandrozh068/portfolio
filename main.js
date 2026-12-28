@@ -142,3 +142,18 @@ addEventListener('pointercancel', () => line = null);
 const wipeInk = () => { strokes = []; line = null; erase.hidden = true; draw(); };
 erase.onclick = wipeInk;
 addEventListener('hashchange', wipeInk);
+
+// hero portrait: click to cycle photos
+const me = document.querySelector('button.me');
+if (me) {
+  const img = me.querySelector('img'), swap = document.querySelector('.swap'), total = 6;
+  let n = 1;
+  if (matchMedia('(hover: none)').matches) swap.querySelector('b').textContent = 'tap me';
+  for (let i = 2; i <= total; i++) new Image().src = `assets/me/${i}.webp`;
+  me.addEventListener('click', () => {
+    n = n % total + 1;
+    img.src = `assets/me/${n}.webp`;
+    swap.querySelector('i').textContent = `${n}/${total}`;
+    img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
+  });
+}

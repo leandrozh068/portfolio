@@ -293,3 +293,15 @@ footer.foot:after{right:0;background:radial-gradient(circle at 0 0,transparent 5
 
 /* headline serif: IvyPresto once the Adobe Fonts embed is added, Instrument Serif until then */
 :root{--serif:"ivypresto-display",InstSerif,serif}
+
+/* hero portrait switcher */
+.banner button.me{aspect-ratio:1000/900;padding:0;font:inherit;-webkit-tap-highlight-color:transparent}
+.banner button.me:focus-visible{outline:3px dashed #fffaf0;outline-offset:-6px}
+.me img.pop{animation:pop .35s cubic-bezier(.3,1.6,.5,1);transform-origin:bottom}
+@keyframes pop{from{scale:.92;opacity:.3}}
+.swap{position:absolute;right:calc(50% + 120px);top:64px;background:#fffaf0;color:#2f5236;border-radius:18px 18px 4px 18px;padding:4px 14px;font:600 23px Caveat,cursive;white-space:nowrap;box-shadow:0 8px 20px #0004;pointer-events:none;animation:nudge 2.4s ease-in-out infinite}
+.swap b{font-weight:600}.swap i{font:600 12px InstSans,sans-serif;opacity:.7;margin-left:4px}
+[data-mode=dark] .swap{color:#4d349b}
+@keyframes nudge{0%,70%,100%{rotate:-4deg}76%{rotate:5deg}82%{rotate:-7deg}88%{rotate:1deg}}
+@media(max-width:800px){.swap{right:auto;left:18px;top:48px;font-size:20px}}
+@media(prefers-reduced-motion:reduce){.swap,.me img.pop{animation:none}}
