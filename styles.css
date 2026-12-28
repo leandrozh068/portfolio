@@ -199,9 +199,6 @@ filter:drop-shadow(3px 0 0 #f8f1e1) drop-shadow(-3px 0 0 #f8f1e1) drop-shadow(0 
 
 /* graph paper: scrolls with the page, sits behind all content */
 body{position:relative;min-height:100vh;--grid:#4f7a5715;--grid-bold:#7558c91c}
-body:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
-background-image:linear-gradient(var(--grid-bold) 1px,transparent 1px),linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 [data-mode=dark] body{--grid:#f8f1e109;--grid-bold:#f8f1e112}
 
 /* sticker pile */
@@ -225,7 +222,6 @@ background-size:140px 140px,140px 140px,28px 28px,28px 28px}
 .hint{position:static;justify-content:center;margin-top:10px}
 .hint+h1.intro{margin-top:22px!important}}
 
-body:after{z-index:-2}
 .cards article,.writing,.stub,.certs div{background-color:var(--card)}
 .cards article{background:var(--card)}
 
@@ -325,7 +321,7 @@ html.fading *,html.fading *:before,html.fading *:after{transition:background-col
 html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),opacity .4s .15s!important}
 @media(prefers-reduced-motion:reduce){.banner.squash,.orb .disc,.page.on{animation:none!important}}
 #masthead .hero{display:flex;flex-direction:column}
-.slides{border-radius:inherit;overflow:hidden;filter:blur(1.5px)}
+.slides{border-radius:inherit;overflow:hidden}
 .banner .me{height:86%}
 #masthead{padding-top:128px}
 @media(max-width:800px){#masthead{padding-top:84px}}
@@ -335,7 +331,7 @@ html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),
 #masthead .pile{top:calc(var(--H) - 150px);right:40px}
 #masthead .hint{top:calc(var(--H) + 4px);font-size:18px}
 #masthead .hero h1.intro{font-size:clamp(30px,3.2vw,42px);max-width:24em;margin:34px auto 8px!important;line-height:1.2}
-#masthead .prev{font-size:12.5px;margin:0}
+#masthead .prev{font-size:14px;margin:0}
 .cta{margin:16px 0 18px}
 .page.wrap{padding-top:24px}
 @keyframes squash{35%,55%{height:calc(var(--H)*.72);margin-top:calc(var(--H)*.14);margin-bottom:calc(var(--H)*.14);margin-inline:-12px}}
@@ -345,3 +341,7 @@ html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),
 #masthead .hero h1.intro{margin-top:14px!important}}
 #masthead .hero h1.intro,#masthead .prev{text-wrap:balance}
 #home .cards{margin-top:28px}
+/* graph paper lives only in the doodle pad */
+#ink{--grid:#4f7a5722;--grid-bold:#7558c940;background-image:linear-gradient(var(--grid-bold) 1px,transparent 1px),linear-gradient(90deg,var(--grid-bold) 1px,transparent 1px),linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:140px 140px,140px 140px,28px 28px,28px 28px}
+[data-mode=dark] #ink{--grid:#f8f1e114;--grid-bold:#f8f1e128}
+.moonface{rotate:-90deg}

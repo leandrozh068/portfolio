@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMid slice"><rect width="1600" height="600" fill="#4d8c3f"/><path d="M-50 420C200 250 420 470 700 360S1100 120 1420 190s230 200 230 200v260H-50z" fill="#6fae4f"/>
+<path d="M-50 520C220 380 430 540 720 430S1100 230 1330 270" fill="none" stroke="#83c05e" stroke-width="130" stroke-linecap="round"/>
+<ellipse cx="1300" cy="270" rx="190" ry="140" fill="#9bd672"/><ellipse cx="420" cy="90" rx="260" ry="105" fill="#3f8fc4"/>
+<g fill="#ead9a6"><ellipse cx="1070" cy="180" rx="90" ry="52"/><ellipse cx="1480" cy="420" rx="105" ry="58"/><ellipse cx="640" cy="520" rx="120" ry="48"/></g>
+<circle cx="1290" cy="290" r="13" fill="#1d3320"/><path d="M1290 290V130" stroke="#f4f4ee" stroke-width="7"/><path d="M1290 130l90 28-90 30z" fill="#e2483d"/>
+<g fill="#2f6b34"><circle cx="120" cy="160" r="55"/><circle cx="190" cy="215" r="40"/><circle cx="850" cy="110" r="62"/><circle cx="930" cy="70" r="44"/><circle cx="1540" cy="80" r="70"/><circle cx="960" cy="540" r="58"/><circle cx="1040" cy="580" r="46"/></g></svg>
