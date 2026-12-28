@@ -116,7 +116,7 @@ $$('.stk').forEach(el => {
 });
 $('#restack').onclick = () => $$('.stk').forEach(el => el.reset());
 
-// Doodling: mouse or pen, starting on blank paper so text stays selectable
+// Doodle pad: drawing only happens inside the box
 const ink = $('#ink'), pen = ink.getContext('2d'), erase = $('#erase');
 let strokes = [], line = null;
 const draw = () => {
@@ -126,33 +126,30 @@ const draw = () => {
   strokes.forEach(s => { pen.strokeStyle = s.c; pen.beginPath(); s.p.forEach(([a, b], i) => i ? pen.lineTo(a, b) : pen.moveTo(a, b)); pen.stroke(); });
 };
 new ResizeObserver(draw).observe(ink);
-const blank = 'html, body, main, section, header, .wrap, .cards, .bio, .hint, .doodle-hint';
-addEventListener('pointerdown', e => {
-  if (e.pointerType === 'touch' || e.button || !e.target.matches(blank)) return;
+ink.addEventListener('pointerdown', e => {
+  if (e.button) return;
   e.preventDefault();
-  line = { c: strokes.length % 2 ? '#7558c9' : '#4f7a57', p: [[e.pageX, e.pageY]] };
+  ink.setPointerCapture(e.pointerId);
+  line = { c: strokes.length % 2 ? '#7558c9' : '#4f7a57', p: [[e.offsetX, e.offsetY]] };
 });
-addEventListener('pointermove', e => {
+ink.addEventListener('pointermove', e => {
   if (!line) return;
   if (line.p.length === 1) { strokes.push(line); erase.hidden = false; }
-  line.p.push([e.pageX, e.pageY]); draw();
+  line.p.push([e.offsetX, e.offsetY]); draw();
 });
-addEventListener('pointerup', () => line = null);
-addEventListener('pointercancel', () => line = null);
-const wipeInk = () => { strokes = []; line = null; erase.hidden = true; draw(); };
-erase.onclick = wipeInk;
-addEventListener('hashchange', wipeInk);
+ink.addEventListener('pointerup', () => line = null);
+ink.addEventListener('pointercancel', () => line = null);
+erase.onclick = () => { strokes = []; line = null; erase.hidden = true; draw(); };
 
 // hero portrait: click to cycle photos
 const me = document.querySelector('button.me');
 if (me) {
-  const img = me.querySelector('img'), swap = document.querySelector('.swap'), total = 3;
+  const img = me.querySelector('img'), total = 3;
   let n = 1;
   for (let i = 2; i <= total; i++) new Image().src = `assets/me/${i}.webp`;
   me.addEventListener('click', () => {
     n = n % total + 1;
     img.src = `assets/me/${n}.webp`;
-    swap.querySelector('i').textContent = `${n}/${total}`;
     img.classList.remove('pop'); void img.offsetWidth; img.classList.add('pop');
   });
 }
