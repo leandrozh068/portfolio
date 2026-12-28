@@ -377,3 +377,30 @@ $$('.swipe').forEach(box => {
   box.querySelectorAll('[data-step]').forEach(b => b.onclick = () =>
     track.scrollTo({ left: ((at() + +b.dataset.step + total) % total) * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }));
 });
+
+// Post frames: likes, comments and reposts are a demo that stays on this page. Share uses the real post link.
+$$('.ig').forEach(post => {
+  const q = s => post.querySelector(s), note = q('.ig-note'), form = q('.ig-form'), input = form.querySelector('input');
+  const say = t => { note.textContent = t; };
+  const toggle = (b, on = b.getAttribute('aria-pressed') !== 'true') => b.setAttribute('aria-pressed', on);
+  q('.like').onclick = () => toggle(q('.like'));
+  q('.again').onclick = () => { toggle(q('.again')); say(q('.again').getAttribute('aria-pressed') === 'true' ? 'Reposted (demo)' : ''); };
+  q('.talk').onclick = () => { form.hidden = !form.hidden; q('.talk').setAttribute('aria-expanded', !form.hidden); if (!form.hidden) input.focus(); };
+  form.onsubmit = e => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text) return;
+    const li = document.createElement('li'), who = document.createElement('b');
+    who.textContent = 'you '; li.append(who, text);
+    q('.ig-comments').append(li); input.value = '';
+    say('Only you can see this');
+  };
+  q('.send').onclick = async () => {
+    const url = post.dataset.url;
+    try {
+      if (navigator.share) await navigator.share({ url });
+      else { await navigator.clipboard.writeText(url); say('Link copied'); }
+    } catch (e) { if (e.name !== 'AbortError') say(url); }
+  };
+  q('.swipe')?.addEventListener('dblclick', e => { if (e.target.tagName === 'IMG') toggle(q('.like'), true); });
+});

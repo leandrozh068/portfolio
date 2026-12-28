@@ -535,3 +535,24 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .case .swipe .track img{flex:0 0 100%;width:100%;border-radius:0;scroll-snap-align:start}
 .swipe .ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
 .swipe .ctrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
+/* post frames */
+.ig{width:min(420px,100%);margin:16px auto 28px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 10px 34px #2a2a4a1f;overflow:hidden;font-size:14px}
+.ig header{display:flex;align-items:center;gap:10px;padding:10px 12px}
+.ig header i{width:34px;height:34px;flex:none;border-radius:50%;display:grid;place-items:center;background:#182b49;color:#ffcd00;font:700 9px InstSans,sans-serif;font-style:normal}
+.ig header b{flex:1;font-size:13px}.ig header a{font-size:11px;color:var(--ink);opacity:.65}
+.case .ig .swipe{width:100%;margin:0}.case .ig .swipe .track{border-radius:0}.ig .swipe .ctrl{margin:8px 0 0}.ig .swipe .ctrl button{width:28px;height:28px;font-size:13px}
+.ig .slot{margin:0;border-radius:0;border-width:1px 0}
+.ig-bar{display:flex;align-items:center;gap:4px;padding:6px 8px 0}
+.ig-bar button{border:0;background:none;color:var(--ink);padding:6px;cursor:pointer;display:grid;place-items:center}
+.ig-bar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.ig-bar .like[aria-pressed=true]{color:#ed3b55}.ig-bar .like[aria-pressed=true] svg{fill:currentColor;animation:beat .4s ease}
+.ig-bar .again[aria-pressed=true]{color:#1f9d55}@keyframes beat{40%{scale:1.3}}
+.ig-note{margin-left:auto;font-size:11px;opacity:.7;text-align:right;overflow-wrap:anywhere;min-width:0}
+.ig-cap,.ig-comments{padding:4px 14px 10px;margin:0;font-size:13px}.ig-comments{list-style:none;padding-top:0}.ig-comments:empty{display:none}
+.ig-form{display:flex;border-top:1px solid #8883}.ig-form[hidden]{display:none}
+.ig-form input{flex:1;min-width:0;border:0;background:none;color:var(--ink);padding:12px 14px;font:13px InstSans,sans-serif}
+.ig-form button{border:0;background:none;color:var(--pop);font-weight:700;padding:0 14px;cursor:pointer}
+.ig-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}.ig-pair .ig{margin:0}.ig-pair header a{font-size:0}.ig-pair header a::after{content:"↗";font-size:14px}
+@media(max-width:600px){.ig-pair{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.ig-bar .like svg{animation:none!important}}
+.ig-bar button[aria-pressed=true],.ig-bar button[aria-expanded=true]{background:none;border:0}.ig-bar .like[aria-pressed=true]{color:#ed3b55}.ig-bar .again[aria-pressed=true]{color:#1f9d55}
