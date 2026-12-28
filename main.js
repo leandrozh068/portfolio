@@ -232,3 +232,68 @@ addEventListener('scroll', spy, { passive: true });
 addEventListener('hashchange', spy);
 addEventListener('click', () => requestAnimationFrame(spy));
 spy();
+
+// Fan wall: generated name plus signature. Saved in this browser until there is a server.
+const sig = $('#sig'), sc = sig.getContext('2d'), gname = $('#gname'), wall = $('#wall');
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const reroll = () => gname.textContent = `${pick(['Clutch', 'Courtside', 'Rookie', 'Overtime', 'Buzzer', 'Matchday', 'Bleacher', 'Golden'])} ${pick(['Falcon', 'Otter', 'Panda', 'Comet', 'Fox', 'Triton', 'Tiger', 'Koala'])} #${1 + Math.floor(Math.random() * 99)}`;
+let pen2 = null, signed = false;
+const at = e => { const r = sig.getBoundingClientRect(); return [(e.clientX - r.left) * sig.width / r.width, (e.clientY - r.top) * sig.height / r.height]; };
+const clearSig = () => { sc.clearRect(0, 0, sig.width, sig.height); signed = false; };
+sig.onpointerdown = e => { pen2 = at(e); sig.setPointerCapture(e.pointerId); };
+sig.onpointermove = e => {
+  if (!pen2) return;
+  const p = at(e);
+  sc.lineWidth = 6; sc.lineCap = 'round'; sc.strokeStyle = '#1f2420';
+  sc.beginPath(); sc.moveTo(...pen2); sc.lineTo(...p); sc.stroke();
+  pen2 = p; signed = true;
+};
+sig.onpointerup = sig.onpointercancel = () => pen2 = null;
+let fans = [];
+try { fans = JSON.parse(localStorage.getItem('lz-fans')) || []; } catch {}
+const paint = () => {
+  wall.replaceChildren(...fans.map(f => {
+    const d = document.createElement('figure'), img = new Image(), c = document.createElement('figcaption');
+    d.className = 'pass-card'; img.src = f.sig; img.alt = `Signature of ${f.name}`; c.textContent = f.name;
+    d.append(img, c);
+    return d;
+  }));
+};
+$('#reroll').onclick = reroll;
+$('#wipe').onclick = clearSig;
+$('#sign').onsubmit = e => {
+  e.preventDefault();
+  if (!signed) { $('#signmsg').textContent = 'Sign the card first.'; return; }
+  fans = [{ name: gname.textContent, sig: sig.toDataURL() }, ...fans].slice(0, 24);
+  try { localStorage.setItem('lz-fans', JSON.stringify(fans)); } catch {}
+  $('#signmsg').textContent = "You're on the wall (saved on this device only).";
+  paint(); clearSig(); reroll();
+};
+reroll(); paint();
+
+// The roaming ball: rolls along the bottom, hops now and then, and changes sport when kicked.
+const ball = $('#ball'), skin = ball.firstElementChild;
+const seam = d => `<g fill="none" stroke="#1f2420" stroke-width="2">${d}</g>`;
+const balls = [
+  ['#f08a3c', seam('<path d="M20 2v36M2 20h36M7 7c9 7 9 19 0 26M33 7c-9 7-9 19 0 26"/>')],
+  ['#fff', '<path fill="#1f2420" d="M20 12l8 6-3 9h-10l-3-9zM20 2l5 3-5 4-5-4zM37 15l1 8-5-2v-5zM3 15l4 1v5l-5 2zM11 35l2-5 5 2v6zM29 35l-7 3v-6l5-2z"/>'],
+  ['#fbe6a2', seam('<path d="M20 20C20 8 28 4 32 7M20 20c11 3 13 12 9 15M20 20C10 27 3 22 3 17M12 4c9 3 17 9 20 18M35 29c-8 5-18 5-24-1M7 30C3 20 7 12 14 9"/>')],
+  ['#fff', seam('<path stroke="#d8323f" d="M9 6c7 8 7 20 0 28M31 6c-7 8-7 20 0 28"/>')]
+];
+let bi = 0;
+const dress = () => skin.innerHTML = `<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="${balls[bi][0]}" stroke="#1f2420" stroke-width="2"/>${balls[bi][1]}</svg>`;
+dress();
+let bx = 24, by = 0, vx = 55, vy = 0, turn = 0, then = 0;
+ball.onclick = () => { bi = (bi + 1) % balls.length; dress(); vy = 520; vx = (Math.random() < .5 ? -1 : 1) * (120 + Math.random() * 160); };
+const roll = now => {
+  const dt = Math.min(.05, (now - then) / 1000 || 0); then = now;
+  const max = document.documentElement.clientWidth - 40;
+  bx += vx * dt; vy -= 1400 * dt; by += vy * dt;
+  if (by <= 0) { by = 0; vy = Math.abs(vy) > 120 ? -vy * .55 : (Math.random() < dt / 5 ? 300 : 0); }
+  if (bx < 0 || bx > max) { bx = Math.max(0, Math.min(max, bx)); vx = -vx; }
+  if (Math.abs(vx) > 60) vx *= 1 - dt * .6;
+  turn += vx * dt * 2.9;
+  ball.style.translate = `${bx}px ${-by}px`; skin.style.rotate = `${turn}deg`;
+  requestAnimationFrame(roll);
+};
+if (!calm) requestAnimationFrame(roll); else ball.style.translate = '24px 0';
