@@ -529,3 +529,9 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .post{display:flex;flex-direction:column;gap:8px;text-align:center;font-size:13px;font-weight:600}.post a{color:var(--ink)}
 @media(max-width:600px){.trio{grid-template-columns:1fr 1fr}}
 @media(min-width:1180px) and (max-width:1330px){body .case .toc.glass{width:108px}.case .toc button{line-height:1.25;white-space:normal}}
+.case .swipe{width:min(420px,100%);margin:16px auto 28px;text-align:center}
+.swipe .track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.swipe .track::-webkit-scrollbar{display:none}
+.case .swipe .track img{flex:0 0 100%;width:100%;border-radius:0;scroll-snap-align:start}
+.swipe .ctrl{display:flex;justify-content:center;align-items:center;gap:16px;margin-top:10px;font-size:13px;font-variant-numeric:tabular-nums}
+.swipe .ctrl button{width:38px;height:38px;border-radius:50%;border:1px solid var(--edge);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}

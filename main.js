@@ -356,19 +356,24 @@ const keepClear = () => {
 addEventListener('scroll', keepClear, { passive: true });
 addEventListener('resize', keepClear);
 
-// Campaign views count up to the last recorded figure when they scroll into view. Not a live feed.
+// Campaign views: an animated ticker that restarts from the recorded figure each time it comes into view. Not live data.
 $$('[data-count]').forEach(el => {
-  if (calm) return;
-  const end = +el.dataset.count;
-  new IntersectionObserver(([hit], io) => {
-    if (!hit.isIntersecting) return;
-    io.disconnect();
-    const t0 = performance.now();
-    const step = t => {
-      const k = Math.max(0, Math.min(1, (t - t0) / 2200));
-      el.textContent = Math.round(end * (1 - (1 - k) ** 3)).toLocaleString('en-US');
-      if (k < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, { threshold: .6 }).observe(el);
+  const start = +el.dataset.count, show = n => el.textContent = n.toLocaleString('en-US');
+  let timer = 0, n = start;
+  new IntersectionObserver(([hit]) => {
+    clearTimeout(timer);
+    if (!hit.isIntersecting || calm) return;
+    show(n = start);
+    const tick = () => { show(n += 1 + Math.floor(Math.random() * 3)); timer = setTimeout(tick, 700 + Math.random() * 1100); };
+    timer = setTimeout(tick, 900);
+  }).observe(el);
+});
+
+// Swipeable carousels
+$$('.swipe').forEach(box => {
+  const track = box.querySelector('.track'), label = box.querySelector('.ctrl span'), total = track.children.length;
+  const at = () => Math.round(track.scrollLeft / (track.clientWidth || 1));
+  track.onscroll = () => label.textContent = `${at() + 1} / ${total}`;
+  box.querySelectorAll('[data-step]').forEach(b => b.onclick = () =>
+    track.scrollTo({ left: ((at() + +b.dataset.step + total) % total) * track.clientWidth, behavior: calm ? 'auto' : 'smooth' }));
 });
