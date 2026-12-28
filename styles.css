@@ -367,3 +367,10 @@ background-color:#ffffff0f;border-color:#ffffff2e;box-shadow:inset 0 1px 0 #ffff
 .type .pre:lang(zh-Hant),.type .nm:lang(zh-Hant){font-family:"Noto Serif TC","Songti TC",PMingLiU,serif;font-style:normal;font-size:.9em}
 .caret{display:inline-block;width:2px;height:.9em;margin-left:3px;vertical-align:-.1em;background:var(--pop);animation:caret 1s steps(1) infinite}
 @keyframes caret{50%{opacity:0}}
+/* greeting keeps one starting point: invisible copies of every line reserve the widest width and a shared baseline */
+.type{display:grid;width:max-content;margin:0 auto 8px;align-items:baseline;justify-items:start;text-align:left}
+.type>span{grid-area:1/1}.type .ghost{visibility:hidden}
+.type :lang(zh-Hant){font-family:"Noto Serif TC","Songti TC",PMingLiU,serif;font-style:normal;font-size:.9em}
+/* shorter highlights */
+.hero h1.intro mark.mk,.hero h1.intro mark.ds{background-color:transparent;background-image:linear-gradient(transparent 17%,var(--hl) 17% 88%,transparent 88%);border-radius:0}
+.hero mark.mk{--hl:var(--sage)}.hero mark.ds{--hl:var(--lav)}
