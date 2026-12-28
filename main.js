@@ -72,6 +72,9 @@ function show() {
   pages.forEach(p => p.classList.toggle('on', p.id === id));
   $$('.links a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo({ top: 0, behavior: 'instant' });
+  // case studies open at their title; the hero stays above
+  const study = $('.case.on');
+  if (study) study.scrollIntoView({ behavior: 'instant' });
   replay($('.banner'), 'squash', booted);
   booted = true;
 }
