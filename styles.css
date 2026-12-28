@@ -330,17 +330,18 @@ html.fading .orb .disc{transition:translate .9s .15s cubic-bezier(.3,1.15,.5,1),
 #masthead{padding-top:128px}
 @media(max-width:800px){#masthead{padding-top:84px}}
 /* compact masthead so the page below peeks into view */
-#masthead{--H:clamp(180px,29vh,250px);padding-top:calc(var(--H)*.3 + 14px)}
+#masthead{--H:clamp(220px,36vh,310px);padding-top:calc(var(--H)*.3 + 14px)}
 #masthead .banner{height:var(--H)}
 #masthead .pile{top:calc(var(--H) - 150px);right:40px}
 #masthead .hint{top:calc(var(--H) + 4px);font-size:18px}
-#masthead .hero h1.intro{font-size:clamp(25px,2.6vw,34px);max-width:24em;margin:34px auto 8px!important;line-height:1.2}
-#masthead .prev{font-size:14px;margin:0}
+#masthead .hero h1.intro{font-size:clamp(30px,3.2vw,42px);max-width:24em;margin:34px auto 8px!important;line-height:1.2}
+#masthead .prev{font-size:12.5px;margin:0}
 .cta{margin:16px 0 18px}
 .page.wrap{padding-top:24px}
 @keyframes squash{35%,55%{height:calc(var(--H)*.72);margin-top:calc(var(--H)*.14);margin-bottom:calc(var(--H)*.14);margin-inline:-12px}}
-@media(max-width:800px){#masthead{--H:clamp(170px,24vh,210px);padding-top:calc(var(--H)*.3 + 10px)}
+@media(max-width:800px){#masthead{--H:clamp(200px,29vh,250px);padding-top:calc(var(--H)*.3 + 10px)}
 #masthead .pile{top:auto;right:auto}
 #masthead .hint{top:auto;font-size:16px;margin-top:4px}
 #masthead .hero h1.intro{margin-top:14px!important}}
 #masthead .hero h1.intro,#masthead .prev{text-wrap:balance}
+#home .cards{margin-top:28px}

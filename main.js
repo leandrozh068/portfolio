@@ -85,7 +85,6 @@ function replay(el, name, go = true) {
 addEventListener('hashchange', show);
 show();
 
-$('#more').onclick = e => { e.preventDefault(); $('#picks').scrollIntoView(); };
 
 // Rotate the hero photos
 const slides = $$('.slides img');
