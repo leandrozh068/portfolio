@@ -106,10 +106,13 @@ const swapMode = () => {
   label();
 };
 // wash the page in the new colour, swap underneath, then fade back
-const wash = $('#wash');
+const wash = $('#wash'), orb = $('.orb');
+const flip = () => orb.classList.toggle('moon', root.dataset.mode === 'dark');
+flip();
+requestAnimationFrame(() => requestAnimationFrame(() => orb.classList.add('ready')));
 let washing = false;
 themeBtn.onclick = () => {
-  if (calm) return swapMode();
+  if (calm) { swapMode(); return flip(); }
   if (washing) return;
   washing = true;
   wash.style.background = root.dataset.mode === 'dark' ? '#f8f1e1' : '#171a17';
@@ -117,7 +120,7 @@ themeBtn.onclick = () => {
   setTimeout(() => {
     swapMode();
     wash.classList.remove('on');
-    replay($('.banner'), 'rise');
+    setTimeout(flip, 250); // flip once the page is visible again
     washing = false;
   }, 420);
 };
