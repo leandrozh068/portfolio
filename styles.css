@@ -502,3 +502,10 @@ article:hover .more,article:focus-within .more{opacity:1}
 @media(max-width:600px){.pager{grid-template-columns:1fr}.pager .pg-next,.pager .pg-prev{grid-column:1;grid-row:auto}}
 .pager{align-items:stretch}
 .case .nflplus{translate:0 -7px}@media(max-width:700px){.case .nflplus{translate:0 -5px}}
+/* wide screens: contents are plain titles beside the back arrow */
+@media(min-width:1180px){
+body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:auto;top:calc(50% - 196px);translate:none;width:auto;gap:4px;padding:8px 0;overflow:visible;background:none;border:0;border-radius:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+.toc button{padding:7px 0;opacity:.55;transition:opacity .2s,translate .2s}
+.toc button:hover{background:none;opacity:1;translate:3px 0}
+.toc button[aria-current]{background:none;color:var(--pop);opacity:1;font-weight:700}
+}
