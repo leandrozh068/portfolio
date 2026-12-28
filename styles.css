@@ -573,3 +573,5 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig-bar{position:relative}
 .ig-dots{display:flex;justify-content:center;align-items:center;gap:4px;padding-top:10px;min-height:16px}.ig-dots:empty{display:none}
 .ig-dots i{width:7px;height:7px;border-radius:50%;background:#8885;transition:background-color .2s,scale .2s}.ig-dots i.on{background:#4a6cf7}.ig-dots i.small{scale:.6}.ig-dots i[hidden]{display:none}
+.ig .ig-form button{align-self:center;flex:none;width:30px;height:30px;margin-right:10px;padding:0;border-radius:50%;display:grid;place-items:center;background:#4a6cf7;color:#fff}.ig-form button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.ig .ig-form input:focus,.ig .ig-form input:focus-visible{outline:0;background:#8881}
