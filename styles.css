@@ -501,3 +501,4 @@ article:hover .more,article:focus-within .more{opacity:1}
 .pager a:hover{translate:0 -4px}.pager small{font-weight:600;opacity:.65}.pager b{font:400 24px/1.1 InstSerif,serif}.pager span{font-size:14px}
 @media(max-width:600px){.pager{grid-template-columns:1fr}.pager .pg-next,.pager .pg-prev{grid-column:1;grid-row:auto}}
 .pager{align-items:stretch}
+.case .nflplus{translate:0 -7px}@media(max-width:700px){.case .nflplus{translate:0 -5px}}
