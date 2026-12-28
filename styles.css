@@ -578,3 +578,4 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig .ig-form input{box-sizing:border-box;height:36px;padding:0 16px;border:1px solid #8886;border-radius:999px}
 .ig .ig-form input:focus,.ig .ig-form input:focus-visible{outline:0;border-color:var(--ink)}
 .ig .ig-form button{box-sizing:border-box;width:36px;height:36px;margin:0;align-self:center;border:0}
+#tr-cars~.ig{width:min(379px,100%)}@media(max-width:600px){#tr-cars~.ig{width:min(420px,100%)}}
