@@ -435,3 +435,8 @@ body.study{overflow-x:clip;overflow-y:visible}
 @media(max-width:700px){.case .phones{gap:12px;padding:0}}
 .case .phones{gap:40px}.case .phones img{width:min(300px,100%)}
 @media(max-width:700px){.case .phones{gap:12px}}
+/* inspiration board: two thumbnails beside the portrait post, edges on the column */
+.inspo{display:grid;grid-template-columns:395fr 365fr;gap:12px}
+.case .inspo img{width:100%;height:100%;object-fit:cover}
+.case .inspo img:nth-child(3){grid-column:2;grid-row:1/span 2}
+@media(max-width:700px){.inspo{grid-template-columns:1fr}.case .inspo img{height:auto}.case .inspo img:nth-child(3){grid-column:auto;grid-row:auto}}
