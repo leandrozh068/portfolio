@@ -424,13 +424,10 @@ $$('.ig').forEach(post => {
     const b = q('.again');
     toggle(b);
     const on = b.getAttribute('aria-pressed') === 'true';
-    post.querySelector('.thought')?.remove();
     move(b.querySelector('.spin'), [{ rotate: on ? '-90deg' : '90deg' }, { rotate: '0deg' }], 320);
     if (!on) return;
     move(b.querySelector('.tick'), [{ scale: 0 }, { scale: 0, offset: .3 }, { scale: 1.4, offset: .75 }, { scale: 1 }], 420);
-    floater(q('.ig-bar'), 'thought', '<em>thought…</em><i></i><u>⇄</u>', [{ scale: 0, opacity: 0 }, { scale: 1.12, opacity: 1, offset: .12 }, { scale: 1, opacity: 1, offset: .18 }, { scale: 1, opacity: 1, offset: .86 }, { scale: .3, opacity: 0 }], 2200);
   };
-  q('.save').onclick = () => { toggle(q('.save')); move(q('.save'), [{ translate: '0 0' }, { translate: '0 -7px' }, { translate: '0 0' }], 300); };
   q('.cap-more')?.addEventListener('click', e => { q('.rest').hidden = false; e.target.remove(); });
   q('.talk').onclick = () => { form.hidden = !form.hidden; q('.talk').setAttribute('aria-expanded', !form.hidden); if (!form.hidden) input.focus(); };
   form.onsubmit = e => {
@@ -443,7 +440,7 @@ $$('.ig').forEach(post => {
     say('Only you can see this', 2500);
   };
   q('.send').onclick = async () => {
-    move(q('.send svg'), [{ translate: '0 0', scale: 1, opacity: 1 }, { translate: '-3px 3px', scale: .85, offset: .18 }, { translate: '26px -26px', scale: .7, opacity: 0, offset: .5 }, { translate: '-16px 16px', opacity: 0, offset: .55 }, { translate: '0 0', scale: 1, opacity: 1 }], 750);
+    move(q('.send svg'), [{ rotate: '0deg' }, { rotate: '-18deg' }, { rotate: '12deg' }, { rotate: '0deg' }], 350);
     const url = post.dataset.url;
     let ok = true;
     try { await navigator.clipboard.writeText(url); }

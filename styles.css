@@ -566,15 +566,10 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .ig-bar svg{width:25px;height:25px;stroke-width:1.9;overflow:visible}.ig-bar button{position:relative}
 .ig-bar .like[aria-pressed=true]{color:#ff0f5b!important}
 .ig-bar .spin,.ig-bar .tick{transform-box:fill-box;transform-origin:center}.ig-bar .tick{opacity:0}.ig-bar .again[aria-pressed=true] .tick{opacity:1}
-.ig-bar .again[aria-pressed=true]{color:var(--ink)!important}.ig-bar .save[aria-pressed=true] svg{fill:currentColor}.ig-bar .save{margin-left:auto}
+.ig-bar .again[aria-pressed=true]{color:var(--ink)!important}
 .ig-note{margin-left:4px}
 .ig-bar .pop-heart{position:absolute;left:6px;top:6px;pointer-events:none;z-index:3}.ig-bar .pop-heart svg{fill:#ff0f5b;stroke:#ff0f5b;display:block}
 .big-heart{position:absolute;left:calc(50% - 50px);top:calc(50% - 50px);width:100px;height:100px;pointer-events:none;filter:drop-shadow(0 4px 14px #0006)}.big-heart svg{width:100%;height:100%;fill:#ff0f5b}
 .ig-bar{position:relative}
-.thought{position:absolute;left:66px;bottom:34px;width:52px;height:52px;pointer-events:none;transform-origin:70% 100%;z-index:3}
-.thought i{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 50% 38%,#fff 0 9px,#0000 10px),radial-gradient(circle at 50% 100%,#fff 0 19px,#0000 20px),#b9bcc7;box-shadow:0 4px 14px #0004}
-.thought u{position:absolute;right:-8px;bottom:-4px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#9b5cff,#6a1fe0);color:#fff;font:700 13px/1 InstSans,sans-serif;text-decoration:none}
-.thought em{position:absolute;left:-28px;bottom:calc(100% - 6px);padding:5px 10px;border-radius:14px;background:#3a3f47;color:#d7dae0;font:12px InstSans,sans-serif;font-style:normal;white-space:nowrap;z-index:1}
 .ig-dots{display:flex;justify-content:center;align-items:center;gap:4px;padding-top:10px;min-height:16px}.ig-dots:empty{display:none}
 .ig-dots i{width:7px;height:7px;border-radius:50%;background:#8885;transition:background-color .2s,scale .2s}.ig-dots i.on{background:#4a6cf7}.ig-dots i.small{scale:.6}.ig-dots i[hidden]{display:none}
-.ig-bar .save[aria-pressed=true]{color:var(--ink)!important}
