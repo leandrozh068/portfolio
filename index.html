@@ -16,20 +16,21 @@
   <svg class="sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>
 </button></div>
 <main>
-<section class="page" id="home" aria-label="Home">
-  <div class="wrap">
+<div class="wrap" id="masthead">
     <header class="hero">
       <div class="banner">
-        <div class="slides" aria-hidden="true"><img src="assets/hero/1.jpg" alt="" onerror="this.remove()" class="on"><img src="assets/hero/2.jpg" alt="" onerror="this.remove()"><img src="assets/hero/3.jpg" alt="" onerror="this.remove()"></div>
-        <div class="swirl" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><i class="blob b4"></i></div>
+        <div class="slides" aria-hidden="true"><img src="assets/courts/football.svg" alt="" class="on"><img src="assets/courts/basketball.svg" alt=""><img src="assets/courts/tennis.svg" alt=""><img src="assets/courts/soccer.svg" alt=""></div><svg class="orb" viewBox="0 0 200 200" aria-hidden="true"><g class="day"><circle cx="100" cy="100" r="98" fill="#dcee4c"/><g stroke="#fffdf0"><path d="M22 38C70 62 70 138 22 162M178 38C130 62 130 138 178 162" fill="none" stroke-width="7" stroke-linecap="round"/></g></g><g class="night"><circle cx="100" cy="100" r="98" fill="#eceadf"/><g fill="#cfccbd"><circle cx="70" cy="62" r="17"/><circle cx="128" cy="96" r="24"/><circle cx="84" cy="142" r="12"/><circle cx="138" cy="48" r="8"/></g><g stroke="#b9b6a8"><path d="M22 38C70 62 70 138 22 162M178 38C130 62 130 138 178 162" fill="none" stroke-width="7" stroke-linecap="round"/></g></g></svg>
         <button type="button" class="me" aria-label="Photo of Leandro. Show the next photo" aria-describedby="hi"><img src="assets/me/1.webp" alt=""></button><span class="hi" id="hi" role="tooltip">click me!</span>
       </div>
       <div class="pile"><button type="button" class="stk" style="--w:86px" aria-label="Kenny Hatch Basketball: Freelance Social Media Video. Drag or use arrow keys."><img src="assets/stickers/khb.png" alt="" draggable="false"><span class="tip" aria-hidden="true"><b>Kenny Hatch Basketball</b>Freelance Social Media Video</span></button><button type="button" class="stk" style="--w:118px" aria-label="Big West: Basketball Championship Social Media Video. Drag or use arrow keys."><img src="assets/stickers/bigwest.png" alt="" draggable="false"><span class="tip" aria-hidden="true"><b>Big West</b>Basketball Championship Social Media Video</span></button><button type="button" class="stk" style="--w:122px" aria-label="USL: Digital Services Intern. Drag or use arrow keys."><img src="assets/stickers/usl.png" alt="" draggable="false"><span class="tip" aria-hidden="true"><b>USL</b>Digital Services Intern</span></button><button type="button" class="stk" style="--w:90px" aria-label="UCSD Tritons: Lead Athletics Digital Marketing Intern. Drag or use arrow keys."><img src="assets/stickers/tritons.png" alt="" draggable="false"><span class="tip" aria-hidden="true"><b>UCSD Tritons</b>Lead Athletics Digital Marketing Intern</span></button><button type="button" class="stk" style="--w:78px" aria-label="NFL: Product Operations &amp; Design Intern. Drag or use arrow keys."><img src="assets/stickers/nfl.png" alt="" draggable="false"><span class="tip" aria-hidden="true"><b>NFL</b>Product Operations &amp; Design Intern</span></button></div>
       <p class="hint"><span>drag and apply these stickers around me!</span><button type="button" id="restack">restack</button></p>
       <h1 class="intro">I'm <em>Leandro</em>, a <mark class="mk">marketer</mark> and <mark class="ds">designer</mark> building the fan experience in sports.</h1>
       <p class="prev">Previously at the <b>NFL</b> and <b>United Soccer League</b>. Now with <b>UC San Diego Athletics</b>.</p>
-      <p><a class="btn solid" href="#picks" id="more">Watch the highlights ↓</a></p>
-    </header>
+      </header>
+</div>
+<section class="page" id="home" aria-label="Home">
+  <div class="wrap">
+    <div class="cta"><p><a class="btn solid" href="#picks" id="more">Watch the highlights ↓</a></p></div>
     <div class="cards top" id="picks"><article data-type="home"><div class="scene feed"><i></i><i></i><i></i><i></i></div><small>Social · UC San Diego Athletics</small><h3>23 programs, one feed</h3><p class="tags"><b class="tag mk">Marketing</b></p></article><article data-type="away"><div class="scene count"><span>NFL FLAG</span><b>02:13:57</b><u>Watch live</u></div><small>Digital design · NFL</small><h3>A countdown built to click</h3><p class="tags"><b class="tag mk">Marketing</b><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene match"><span>SPOKANE</span><b>VS</b><span>DALLAS</span><em>MATCH DAY</em></div><small>Web template · United Soccer League</small><h3>Match day on one page</h3><p class="tags"><b class="tag ds">Design</b></p></article><article data-type="away"><div class="scene lock"><time>15:21</time><p>NE 14 · BUF 3 · Q2</p><p>SF vs LAR · 5:15 PM</p></div><small>Product concept · case study coming</small><h3>Scores on your lock screen</h3><p class="tags"><b class="tag ds">Design</b></p></article></div>
   </div>
   <div class="wrap pad"><div class="pad-head"><p class="hand">leave your mark ✎</p><button type="button" id="erase" class="glass" hidden>Erase</button></div><canvas id="ink" aria-label="Doodle pad: drag to draw"></canvas></div>
@@ -66,6 +67,7 @@
 
 </section>
 </main>
+<div id="wash" aria-hidden="true"></div>
 <footer class="foot">
   <svg class="field" viewBox="0 0 1600 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <g class="yards"><path d="M100 0V500"/><path d="M300 0V500"/><path d="M500 0V500"/><path d="M700 0V500"/><path d="M900 0V500"/><path d="M1100 0V500"/><path d="M1300 0V500"/><path d="M1500 0V500"/><circle cx="800" cy="250" r="190"/></g>

@@ -72,6 +72,15 @@ function show() {
   pages.forEach(p => p.classList.toggle('on', p.id === id));
   $$('.links a').forEach(a => a.hash === '#' + id ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   scrollTo({ top: 0, behavior: 'instant' });
+  replay($('.banner'), 'squash', booted);
+  booted = true;
+}
+let booted = false;
+function replay(el, name, go = true) {
+  el.classList.remove('squash', 'rise');
+  if (!go) return;
+  void el.offsetWidth;
+  el.classList.add(name);
 }
 addEventListener('hashchange', show);
 show();
@@ -90,11 +99,27 @@ if (!calm) setInterval(() => {
 // Light and dark mode
 const root = document.documentElement, themeBtn = $('#theme');
 const label = () => themeBtn.setAttribute('aria-label', `Switch to ${root.dataset.mode === 'dark' ? 'light' : 'dark'} mode`);
-themeBtn.onclick = () => {
+const swapMode = () => {
   const dark = root.dataset.mode !== 'dark';
   if (dark) root.dataset.mode = 'dark'; else delete root.dataset.mode;
   try { localStorage.setItem('lz-mode', dark ? 'dark' : 'light'); } catch {}
   label();
+};
+// wash the page in the new colour, swap underneath, then fade back
+const wash = $('#wash');
+let washing = false;
+themeBtn.onclick = () => {
+  if (calm) return swapMode();
+  if (washing) return;
+  washing = true;
+  wash.style.background = root.dataset.mode === 'dark' ? '#f8f1e1' : '#171a17';
+  wash.classList.add('on');
+  setTimeout(() => {
+    swapMode();
+    wash.classList.remove('on');
+    replay($('.banner'), 'rise');
+    washing = false;
+  }, 420);
 };
 label();
 
