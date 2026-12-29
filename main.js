@@ -359,14 +359,21 @@ addEventListener('resize', keepClear);
 // Campaign views: an animated ticker that restarts from the recorded figure each time it comes into view. Not live data.
 $$('[data-count]').forEach(el => {
   const start = +el.dataset.count;
-  // split-flap digits: only the cards whose number changes flip over, like a Rolodex
-  const half = (name, d) => `<b class="${name}"><i>${d}</i></b>`;
-  const card = (d, old = d) => half('r-top', d) + half('r-bot', old) + (old === d || calm ? '' : half('r-fall', old) + half('r-land', d));
+  // each digit sits on its own wheel, which spins up to the new number
   let last = '';
+  const spin = (slot, from, to) => {
+    const steps = calm ? 0 : (to - from + 10) % 10;
+    const wheel = document.createElement('span');
+    for (let k = steps ? 0 : (to - from + 10) % 10; k <= (to - from + 10) % 10; k++) wheel.append(Object.assign(document.createElement('i'), { textContent: (from + k) % 10 }));
+    slot.replaceChildren(wheel);
+    if (steps) wheel.animate([{ translate: '0 0' }, { translate: `0 ${-steps * 1.1}em` }], { duration: 450 + steps * 40, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' });
+  };
   const show = n => {
-    const text = n.toLocaleString('en-US'), fresh = text.length !== last.length;
-    if (fresh) el.innerHTML = [...text].map(c => `<span class="${c === ',' ? 'comma' : 'flip'}" aria-hidden="true">${c === ',' ? c : card(c)}</span>`).join('');
-    else [...text].forEach((c, i) => { if (c !== last[i]) el.children[i].innerHTML = card(c, last[i]); });
+    const text = n.toLocaleString('en-US');
+    if (text.length !== last.length) {
+      el.innerHTML = [...text].map(c => `<span class="${c === ',' ? 'comma' : 'wheel'}" aria-hidden="true">${c === ',' ? c : ''}</span>`).join('');
+      [...text].forEach((c, i) => { if (c !== ',') spin(el.children[i], +c, +c); });
+    } else [...text].forEach((c, i) => { if (c !== last[i]) spin(el.children[i], +last[i], +c); });
     el.setAttribute('aria-label', text);
     last = text;
   };
