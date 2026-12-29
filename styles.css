@@ -1,5 +1,5 @@
 @font-face{font-family:Anton;src:url(fonts/anton-latin-400.woff2)}
-@font-face{font-family:Caveat;font-weight:600;src:url(fonts/caveat-latin-600.woff2)}
+@font-face{font-family:'Leandro Hand';font-weight:400 700;size-adjust:118%;src:url(fonts/leandro-handwriting.woff2) format('woff2')}
 @font-face{font-family:InstSans;src:url(fonts/instrument-sans-latin-400.woff2)}
 @font-face{font-family:InstSerif;src:url(fonts/instrument-serif-latin-400.woff2)}
 :root{--bg:#f8f1e1;--ink:#1f2420;--pop:#4f7a57;--on:#fff;--card:#fffaf0;--sage:#d5e5cf;--lav:#e3dbf7;--sage-d:#4f7a57;--lav-d:#7558c9;--cream:#f8f1e1;--glass:#fffaf0a8;--edge:#fffaf0}
@@ -9,7 +9,7 @@ body{background:var(--bg);color:var(--ink);font:16px/1.55 InstSans,sans-serif;ov
 h2{font-size:clamp(40px,6vw,72px);margin-bottom:24px}h3{font-size:28px}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--pop);outline-offset:3px}
-.hand{font:600 27px/1.2 Caveat,cursive;color:var(--pop)}
+.hand{font:600 27px/1.2 'Leandro Hand',cursive;color:var(--pop)}
 .lead{font-size:20px;max-width:34ch;margin-bottom:28px}
 .wrap{max-width:1180px;margin:auto;padding:72px 24px}
 .btn{display:inline-block;border:2px solid var(--ink);border-radius:99px;padding:12px 24px;font-weight:600;text-decoration:none;margin:0 6px 10px 0;transition:translate .2s}
@@ -73,7 +73,7 @@ nav.glass{top:12px;margin:12px auto 0;max-width:1132px;width:calc(100% - 32px);b
 .dot{width:9px;height:9px;border-radius:50%;background:#ff3b30;display:inline-block;animation:blink 1.6s infinite}@keyframes blink{50%{opacity:.25}}
 .links{gap:4px}.links a{padding:6px 14px;border-radius:99px;font-size:14px}.links a[aria-current=page]{background:var(--ink);color:var(--bg)}
 .solid{background:var(--ink);border-color:var(--ink)}
-.hand,h1.intro em{font-family:Caveat,cursive}
+.hand,h1.intro em{font-family:'Leandro Hand',cursive}
 h2{font-size:clamp(52px,7vw,92px)}
 .page{display:none}.page.on{display:block;animation:tune .5s ease-out}@keyframes tune{from{opacity:0;clip-path:inset(48% 0)}to{opacity:1;clip-path:inset(0)}}
 #crowd{position:fixed;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);z-index:-2;filter:blur(10px);opacity:.45;pointer-events:none}
@@ -212,7 +212,7 @@ body{position:relative;min-height:100vh;--grid:#4f7a5715;--grid-bold:#7558c91c}
 .tip b{display:block;font:18px/1.2 var(--serif);font-weight:400;color:#d5e5cf}
 .stk[data-side=right] .tip{left:auto;right:0;translate:none}.stk[data-side=left] .tip{left:0;translate:none}
 .stk:hover .tip,.stk:focus-visible .tip,.stk.held .tip{opacity:1}
-.hint{position:absolute;right:30px;top:calc(clamp(270px,27vw,340px) + 8px);display:flex;gap:10px;align-items:center;font:600 20px Caveat,cursive;color:var(--pop)}
+.hint{position:absolute;right:30px;top:calc(clamp(270px,27vw,340px) + 8px);display:flex;gap:10px;align-items:center;font:600 20px 'Leandro Hand',cursive;color:var(--pop)}
 .hint button{font:600 12px InstSans,sans-serif;background:none;border:1px solid;border-radius:99px;padding:2px 10px;cursor:pointer;color:inherit}
 .hint+h1.intro{margin-top:56px!important}
 @media(max-width:800px){.pile{right:6px;top:120px;width:189px;height:150px}.stk{width:calc(var(--w)*.68);left:calc(var(--x)*.68);top:calc(var(--y)*.68 + 70px)}.hint{right:14px;top:288px;font-size:17px}#erase{bottom:80px}}
@@ -249,7 +249,7 @@ body{position:relative;min-height:100vh;--grid:#4f7a5715;--grid-bold:#7558c91c}
 
 /* say hi */
 .banner .me{cursor:pointer;outline:none}
-.hi{position:absolute;left:calc(50% + 62px);top:34px;background:#fffaf0;color:#2f5236;border-radius:18px 18px 18px 4px;padding:6px 16px;font:600 26px Caveat,cursive;box-shadow:0 8px 20px #0004;opacity:0;scale:.6;transform-origin:bottom left;transition:opacity .2s,scale .25s;pointer-events:none}
+.hi{position:absolute;left:calc(50% + 62px);top:34px;background:#fffaf0;color:#2f5236;border-radius:18px 18px 18px 4px;padding:6px 16px;font:600 26px 'Leandro Hand',cursive;box-shadow:0 8px 20px #0004;opacity:0;scale:.6;transform-origin:bottom left;transition:opacity .2s,scale .25s;pointer-events:none}
 .me:hover~.hi,.me:focus~.hi{opacity:1;scale:1}
 [data-mode=dark] .hi{color:#4d349b}
 
@@ -264,7 +264,7 @@ footer.foot:after{right:0;background:radial-gradient(circle at 0 0,transparent 5
 .route{stroke-dasharray:12 14;animation:march 1.4s linear infinite}@keyframes march{to{stroke-dashoffset:-26}}
 .contact{position:relative;width:min(580px,100%);background:#14201680;border:1px solid #f8f1e133;border-radius:24px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);padding:22px 24px;color:#f8f1e1;box-shadow:0 20px 50px #0004}
 [data-mode=dark] .contact{background:#140f2999}
-.ask{font:600 28px Caveat,cursive;color:#d5e5cf;margin-bottom:8px}[data-mode=dark] .ask{color:#e3dbf7}
+.ask{font:600 28px 'Leandro Hand',cursive;color:#d5e5cf;margin-bottom:8px}[data-mode=dark] .ask{color:#e3dbf7}
 .contact dl div{display:flex;justify-content:space-between;align-items:baseline;gap:6px 16px;flex-wrap:wrap;padding:7px 0}
 .contact dt{opacity:.75;font-size:14px}.contact dd a{font-weight:600;text-underline-offset:4px;text-decoration-color:#f8f1e166;overflow-wrap:anywhere}
 .contact dd a:hover{color:#d5e5cf;text-decoration-color:currentColor}[data-mode=dark] .contact dd a:hover{color:#c9bbf2}
@@ -451,7 +451,7 @@ body.study{overflow-x:clip;overflow-y:visible}
 .log{display:flex;align-items:center;gap:10px;flex-wrap:wrap;width:fit-content;max-width:100%;margin:8px auto 0;padding:9px 18px;border-radius:999px;font-size:14px;rotate:-1deg}
 .log i{width:8px;height:8px;border-radius:50%;background:var(--pop);animation:ping 1.8s ease-out infinite}
 @keyframes ping{0%{box-shadow:0 0 0 0 #4f7a5788}100%{box-shadow:0 0 0 9px #4f7a5700}}
-.log b{font:600 18px Caveat,cursive}.log time{opacity:.6;font-size:12px}
+.log b{font:600 18px 'Leandro Hand',cursive}.log time{opacity:.6;font-size:12px}
 /* cards: uneven, drifting, with stats */
 #home .cards{align-items:start;gap:56px 36px;padding-bottom:40px}
 #home .cards article{rotate:var(--r,-1.2deg);animation:drift var(--t,7s) ease-in-out infinite alternate;transition:rotate .3s,scale .3s,opacity .4s}
@@ -489,7 +489,7 @@ article:hover .more,article:focus-within .more{opacity:1}
 @media(max-width:800px){#ball{bottom:86px}}
 @media(prefers-reduced-motion:reduce){#home .cards article,.log i{animation:none}}
 @media(max-width:800px) and (hover:hover){.more{height:260px}}
-.here{position:absolute;left:10px;bottom:6px;font:600 17px Caveat,cursive;color:#4f7a57;pointer-events:none}.wall .here{display:none}
+.here{position:absolute;left:10px;bottom:6px;font:600 17px 'Leandro Hand',cursive;color:#4f7a57;pointer-events:none}.wall .here{display:none}
 .case .nflplus{width:auto;height:30px;margin:4px auto;border-radius:0}
 .case .board-kit .b-logo{-webkit-mask:linear-gradient(90deg,#0000,#000 9%,#000 91%,#0000),linear-gradient(#0000,#000 7%,#000 93%,#0000);-webkit-mask-composite:source-in;mask-composite:intersect}
 .case .board-kit .b-logo{max-width:200px}
