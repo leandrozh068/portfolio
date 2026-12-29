@@ -562,3 +562,10 @@ viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
 viewer.onkeydown = e => { if (e.key === 'ArrowLeft') view(shot - 1); if (e.key === 'ArrowRight') view(shot + 1); };
 addEventListener('hashchange', () => viewer.close());
 
+// muted cover loops play only while on screen; with reduced motion they stay on their still frame
+document.querySelectorAll('video.loopv').forEach(v => {
+  v.muted = true;
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  new IntersectionObserver(([x]) => { if (x.isIntersecting) v.play().catch(() => {}); else v.pause(); }).observe(v);
+});
+
