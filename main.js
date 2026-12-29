@@ -358,7 +358,20 @@ addEventListener('resize', keepClear);
 
 // Campaign views: an animated ticker that restarts from the recorded figure each time it comes into view. Not live data.
 $$('[data-count]').forEach(el => {
-  const start = +el.dataset.count, show = n => el.textContent = n.toLocaleString('en-US');
+  const start = +el.dataset.count;
+  // split-flap digits: only the cards whose number changes flip over, like a Rolodex
+  const half = (name, d) => `<b class="${name}"><i>${d}</i></b>`;
+  const card = (d, old = d) => half('r-top', d) + half('r-bot', old) + (old === d || calm ? '' : half('r-fall', old) + half('r-land', d));
+  let last = '';
+  const show = n => {
+    const text = n.toLocaleString('en-US'), fresh = text.length !== last.length;
+    if (fresh) el.innerHTML = [...text].map(c => `<span class="${c === ',' ? 'comma' : 'flip'}" aria-hidden="true">${c === ',' ? c : card(c)}</span>`).join('');
+    else [...text].forEach((c, i) => { if (c !== last[i]) el.children[i].innerHTML = card(c, last[i]); });
+    el.setAttribute('aria-label', text);
+    last = text;
+  };
+  el.setAttribute('role', 'img');
+  show(start);
   let timer = 0, n = start;
   new IntersectionObserver(([hit]) => {
     clearTimeout(timer);
