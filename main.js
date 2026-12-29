@@ -525,3 +525,20 @@ $$('.ig').forEach(post => {
     paint();
   }
 });
+
+// click a campaign graphic to see it large; arrows step through the set
+const viewer = document.getElementById('viewer'), shots = [...document.querySelectorAll('.gfx button')];
+let shot = 0;
+const view = i => {
+  shot = (i + shots.length) % shots.length;
+  const from = shots[shot].querySelector('img'), to = viewer.querySelector('img');
+  to.src = from.src; to.alt = from.alt;
+};
+shots.forEach((b, i) => b.onclick = () => { view(i); viewer.showModal(); });
+viewer.querySelector('.v-close').onclick = () => viewer.close();
+viewer.querySelector('.v-prev').onclick = () => view(shot - 1);
+viewer.querySelector('.v-next').onclick = () => view(shot + 1);
+viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+viewer.onkeydown = e => { if (e.key === 'ArrowLeft') view(shot - 1); if (e.key === 'ArrowRight') view(shot + 1); };
+addEventListener('hashchange', () => viewer.close());
+
