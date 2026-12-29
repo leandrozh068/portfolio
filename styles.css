@@ -621,3 +621,10 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .board{max-width:560px;margin:0 auto}.board img{width:100%}
 .case #tr-week+p+p{margin-top:12px}
 .case .stats.total{grid-template-columns:1fr}
+/* cover: two lanes of posts drifting in opposite directions; each holds its set twice so the loop has no seam */
+.reelwall{margin:22px 0;overflow:hidden;display:grid;gap:12px;-webkit-mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000);mask:linear-gradient(90deg,#0000,#000 7%,#000 93%,#0000)}
+.lane{display:flex;width:max-content;animation:drift-lane 45s linear infinite}.lane.back{animation-direction:reverse;animation-duration:52s}
+.case .lane img{flex:none;height:210px;width:auto;max-width:none;margin-right:12px;border-radius:8px}
+@keyframes drift-lane{to{transform:translateX(-50%)}}
+@media(max-width:600px){.case .lane img{height:150px}.reelwall,.lane img{margin-block:0}}
+@media(prefers-reduced-motion:reduce){.lane{animation:none}}
