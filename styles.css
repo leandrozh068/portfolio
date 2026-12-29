@@ -623,3 +623,4 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .case .stats.total{grid-template-columns:1fr}
 .case video.cover{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin:22px 0;background:#1c2a46}
 .scene.tfeed{background:#1c2a46}.tfeed video{display:block;width:100%;height:100%;object-fit:cover}
+.hero h1.intro .type em:lang(zh-Hant){font-family:'Leandro Hand',"Noto Serif TC",cursive;font-size:1.3em;line-height:1}
