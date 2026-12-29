@@ -605,3 +605,5 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 @media(max-width:760px){.vid-row{grid-template-columns:minmax(0,340px);justify-content:center}}
 
 .vid-row .ig-cap{box-sizing:border-box;min-height:calc(2lh + 14px)}
+.case .campaign{text-align:center;margin:22px 0 0}.case .campaign a{display:inline-block;text-decoration:none}
+.trio img{width:100%}@media(max-width:600px){.trio{grid-template-columns:minmax(0,340px);justify-content:center}}
