@@ -547,14 +547,15 @@ $$('.ig').forEach(post => {
 });
 
 // click a campaign graphic to see it large; arrows step through the set
-const viewer = document.getElementById('viewer'), shots = [...document.querySelectorAll('.gfx button')];
-let shot = 0;
+const viewer = document.getElementById('viewer'), all = [...document.querySelectorAll('.gfx button')];
+let shots = all, shot = 0;
 const view = i => {
   shot = (i + shots.length) % shots.length;
   const from = shots[shot].querySelector('img'), to = viewer.querySelector('img');
   to.src = from.src; to.alt = from.alt;
 };
-shots.forEach((b, i) => b.onclick = () => { view(i); viewer.showModal(); });
+// arrows stay within the case study that was clicked
+all.forEach(b => b.onclick = () => { shots = all.filter(o => o.closest('.page') === b.closest('.page')); view(shots.indexOf(b)); viewer.showModal(); });
 viewer.querySelector('.v-close').onclick = () => viewer.close();
 viewer.querySelector('.v-prev').onclick = () => view(shot - 1);
 viewer.querySelector('.v-next').onclick = () => view(shot + 1);
