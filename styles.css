@@ -640,3 +640,7 @@ body .case .toc.glass,[data-mode=dark] body .case .toc.glass{left:90px;right:aut
 .case ul.visit{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0;margin:16px 0 28px;list-style:none}
 .case .visit li{display:grid;place-items:center;text-align:center;padding:12px 6px;border-radius:8px;background:#52072b;color:#fff;font:700 11px/1.3 system-ui,sans-serif;text-transform:uppercase}
 @media(max-width:600px){.case .duo,.case .duo.nf,.case .pair{grid-template-columns:1fr}.case ul.visit{grid-template-columns:1fr 1fr}}
+
+/* case study prose: indented paragraphs with space between them */
+.case>p:not(.hand,.lead,.asof,.campaign),.case .split>p{text-indent:2em;margin:0 0 18px;line-height:1.7}
+.case video.walk{display:block;width:100%;height:auto;margin:12px 0 28px;border:0}
